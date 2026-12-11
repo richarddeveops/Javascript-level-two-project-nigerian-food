@@ -176,7 +176,7 @@ function displayFoods() {
 
         foodGrid.innerHTML += '<article class="food-card">' +
             '<div class="food-image-wrap"><img class="food-image" onclick="showFoodDetails(' + i + ')" src="' + imageUrl + '" alt="' + food.name + '" onerror="this.src=\'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=75\'"><span class="food-category">' + category + '</span>' +
-            '<button class="save-button ' + favoriteClass + '" onclick="toggleFavorite(' + food.id + ')" aria-label="Save ' + food.name + '">' + favoriteIcon + '</button></div>' +
+            '<button class="save-button ' + favoriteClass + '" onclick="toggleFavorite(' + JSON.stringify(food.id) + ')" aria-label="Save ' + food.name + '">' + favoriteIcon + '</button></div>' +
             '<div class="food-info"><div class="food-title-row"><h3 onclick="showFoodDetails(' + i + ')">' + food.name + '</h3><span class="food-price">' + foodPrice + '</span></div>' +
             '<p class="food-description">' + description + '</p><div class="food-meta"><span>' + prepTime + '</span><span>' + calories + '</span></div>' +
             '<div class="food-badges">' + vegetarianBadge + spicyBadge + '</div></div></article>';
@@ -327,7 +327,7 @@ async function showFoodDetailsById(foodId) {
         '<div class="modal-body"><p class="eyebrow">' + (detailFood.region || "NIGERIA") + ' · ' + (detailFood.category || "DISH") + '</p><h2 id="modalFoodName">' + detailFood.name + '</h2>' +
         '<p>' + (detailFood.description || "A Nigerian dish worth discovering.") + '</p><div class="modal-facts"><span>◷ ' + (detailFood.preparationTime || "Time not listed") + '</span><span>◉ ' + (detailFood.difficulty || "Difficulty not listed") + '</span><span>♨ ' + (detailFood.calories || "—") + ' kcal</span><span>' + price + '</span><span>' + vegetarian + '</span><span>' + spicy + '</span></div>' +
         '<h3>What goes into it?</h3><div class="ingredient-list">' + ingredientHtml + '</div><p>Serving size: ' + (detailFood.servingSize || "Not listed") + '</p>' +
-        '<button class="modal-save ' + (isFavorite(detailFood.id) ? "saved" : "") + '" onclick="toggleFavorite(' + detailFood.id + ')">' + (isFavorite(detailFood.id) ? "♥ Saved to favourites" : "♡ Save this dish") + '</button></div>';
+        '<button class="modal-save ' + (isFavorite(detailFood.id) ? "saved" : "") + '" onclick="toggleFavorite(' + JSON.stringify(detailFood.id) + ')">' + (isFavorite(detailFood.id) ? "♥ Saved to favourites" : "♡ Save this dish") + '</button></div>';
     document.getElementById("foodModal").style.display = "flex";
     document.body.style.overflow = "hidden";
 }
