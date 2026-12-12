@@ -759,3 +759,58 @@ select:focus-visible{
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* FINAL LAYOUT POLISH — keep hero content clear of the sticky navigation. */
+html{scroll-padding-top:100px}
+#top,#explore,#stories,#about,#final-cta{scroll-margin-top:100px}
+.home-hero{
+  min-height:720px;
+  padding-top:clamp(125px,13vh,165px);
+  padding-bottom:105px;
+}
+@media(max-width:850px){
+  .home-hero{min-height:0;padding-top:115px;padding-bottom:95px}
+}
+@media(max-width:650px){
+  html{scroll-padding-top:118px}
+  #top,#explore,#stories,#about,#final-cta{scroll-margin-top:118px}
+  .home-hero{padding:100px 24px 88px}
+}
+
+/* Keep dynamically rendered dish cards in one predictable row-major grid.
+   The old card-rise transform could leave a clipped-looking strip mid-render. */
+#foodGrid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-auto-flow:row;
+  grid-auto-rows:min-content;
+  align-content:start;
+  overflow:visible;
+}
+#foodGrid>.food-card{
+  min-width:0;
+  min-height:0;
+  height:auto;
+  animation:none;
+}
+@media(max-width:850px){
+  #foodGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  #foodGrid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* One intentional three-column feature row sits immediately above the CTA. */
+.footer-features{
+  padding-top:30px;
+  padding-bottom:75px;
+}
+.footer-features .feature-card{min-height:315px}
+@media(max-width:850px){
+  .footer-features{padding-bottom:60px}
+}
+@media(max-width:650px){
+  .footer-features{grid-template-columns:1fr;padding-bottom:45px}
+  .footer-features .feature-card{min-height:260px;grid-row:auto}
+}
