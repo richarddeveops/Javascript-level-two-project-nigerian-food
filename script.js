@@ -9,18 +9,17 @@ let selectedFood = null;
 
 function getFavorites() {
     let savedFavorites = localStorage.getItem("choplifeFavorites");
+
     if (savedFavorites) {
-        try {
-            favoriteFoods = JSON.parse(savedFavorites);
-            if (Array.isArray(favoriteFoods) === false) {
-                favoriteFoods = [];
-            }
-        } catch (error) {
-            favoriteFoods = [];
-        }
+        favoriteFoods = JSON.parse(savedFavorites);
     } else {
         favoriteFoods = [];
     }
+
+    if (Array.isArray(favoriteFoods) === false) {
+        favoriteFoods = [];
+    }
+
     updateFavoriteCount();
 }
 
@@ -40,35 +39,40 @@ async function getFoods() {
     document.getElementById("foodGrid").innerHTML = "";
     document.getElementById("resultsText").innerHTML = "Loading Nigerian dishes...";
 
-    try {
-        let response = await fetch(apiUrl);
-        if (response.ok === false) {
-            throw new Error("The food service returned an error.");
-        }
-        let result = await response.json();
-        if (Array.isArray(result)) {
-            allFoods = result;
-        } else if (result.data && Array.isArray(result.data)) {
-            allFoods = result.data;
-        } else if (result.foods && Array.isArray(result.foods)) {
-            allFoods = result.foods;
-        } else {
-            throw new Error("The API response format was not recognized.");
-        }
-        fillFilterOptions();
-        showingFavorites = false;
-        showingAll = false;
-        document.getElementById("favoritesButton").style.background = "transparent";
-        filterFoods();
-    } catch (error) {
+    let response = await fetch(apiUrl);
+
+    if (response.ok === false) {
+        document.getElementById("loadingState").style.display = "none";
         document.getElementById("errorState").style.display = "block";
-        document.getElementById("errorMessage").innerHTML = "The API could not be loaded. Check your internet connection and try again.";
+        document.getElementById("errorMessage").innerHTML = "The food service returned an error. Please try again.";
         document.getElementById("resultsText").innerHTML = "Food collection unavailable";
-        console.error(error);
+        return;
     }
+
+    let result = await response.json();
+
+    if (Array.isArray(result)) {
+        allFoods = result;
+    } else if (result.data && Array.isArray(result.data)) {
+        allFoods = result.data;
+    } else if (result.foods && Array.isArray(result.foods)) {
+        allFoods = result.foods;
+    } else {
+        document.getElementById("loadingState").style.display = "none";
+        document.getElementById("errorState").style.display = "block";
+        document.getElementById("errorMessage").innerHTML = "The API returned data in an unexpected format.";
+        document.getElementById("resultsText").innerHTML = "Food collection unavailable";
+        return;
+    }
+
+    fillFilterOptions();
+    showingFavorites = false;
+    showingAll = false;
+    document.getElementById("favoritesButton").style.background = "transparent";
+    filterFoods();
+
     document.getElementById("loadingState").style.display = "none";
 }
-
 function fillFilterOptions() {
     let categories = [];
     let regions = [];
@@ -114,7 +118,17 @@ function filterFoods() {
         let food = allFoods[i];
         let foodName = food.name ? food.name.toLowerCase() : "";
         let foodDescription = food.description ? food.description.toLowerCase() : "";
-        let matchesSearch = foodName.indexOf(searchText) !== -1 || foodDescription.indexOf(searchText) !== -1;
+        let foodIngredients = "";
+
+        if (Array.isArray(food.ingredients)) {
+            for (let j = 0; j < food.ingredients.length; j++) {
+                foodIngredients += food.ingredients[j].toLowerCase() + " ";
+            }
+        }
+
+        let matchesSearch = foodName.indexOf(searchText) !== -1 ||
+            foodDescription.indexOf(searchText) !== -1 ||
+            foodIngredients.indexOf(searchText) !== -1;
         let matchesCategory = selectedCategory === "" || food.category === selectedCategory;
         let matchesRegion = selectedRegion === "" || food.region === selectedRegion;
         let matchesVegetarian = vegetarianOnly === false || food.isVegetarian === true;
@@ -322,39 +336,41 @@ async function showFoodDetailsById(foodId) {
     let food = allFoods.find(function (item) {
         return item.id === foodId;
     });
+
     if (!food) {
         return;
     }
+
     selectedFood = food;
     let detailFood = food;
+    let response = await fetch(apiUrl + "/" + foodId);
 
-    try {
-        let response = await fetch(apiUrl + "/" + foodId);
-        if (response.ok) {
-            let result = await response.json();
-            if (result.data) {
-                detailFood = result.data;
-            } else if (result.food) {
-                detailFood = result.food;
-            } else if (result.id) {
-                detailFood = result;
-            }
+    if (response.ok) {
+        let result = await response.json();
+
+        if (result.data) {
+            detailFood = result.data;
+        } else if (result.food) {
+            detailFood = result.food;
+        } else if (result.id) {
+            detailFood = result;
         }
-    } catch (error) {
-        console.error(error);
     }
 
     selectedFood = detailFood;
     let ingredients = detailFood.ingredients;
     let ingredientHtml = "";
+
     if (Array.isArray(ingredients)) {
         for (let i = 0; i < ingredients.length; i++) {
             ingredientHtml += "<span>" + ingredients[i] + "</span>";
         }
     }
+
     if (ingredientHtml === "") {
         ingredientHtml = "<span>Ingredients not listed</span>";
     }
+
     let price = detailFood.price ? "₦" + Number(detailFood.price) : "Not listed";
     let vegetarian = detailFood.isVegetarian === true ? "Vegetarian" : "Not vegetarian";
     let spicy = detailFood.isSpicy === true ? "Spicy" : "Not spicy";
@@ -364,10 +380,10 @@ async function showFoodDetailsById(foodId) {
         '<p>' + (detailFood.description || "A Nigerian dish worth discovering.") + '</p><div class="modal-facts"><span>◷ ' + (detailFood.preparationTime || "Time not listed") + '</span><span>◉ ' + (detailFood.difficulty || "Difficulty not listed") + '</span><span>♨ ' + (detailFood.calories || "—") + ' kcal</span><span>' + price + '</span><span>' + vegetarian + '</span><span>' + spicy + '</span></div>' +
         '<h3>What goes into it?</h3><div class="ingredient-list">' + ingredientHtml + '</div><p>Serving size: ' + (detailFood.servingSize || "Not listed") + '</p>' +
         '<button class="modal-save ' + (isFavorite(detailFood.id) ? "saved" : "") + '" onclick="toggleFavorite(' + JSON.stringify(detailFood.id) + ')">' + (isFavorite(detailFood.id) ? "♥ Saved to favourites" : "♡ Save this dish") + '</button></div>';
+
     document.getElementById("foodModal").style.display = "flex";
     document.body.style.overflow = "hidden";
 }
-
 function closeFoodModal() {
     document.getElementById("foodModal").style.display = "none";
     document.body.style.overflow = "";
