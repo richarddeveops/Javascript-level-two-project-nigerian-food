@@ -227,13 +227,13 @@ body:has(#theme-toggle:checked) .about-mark{background:#d9e7a4;color:#263d2c}
 /* INDIGO MARKET — selected dark palette */
 body:has(#theme-toggle:checked){
   color-scheme:dark;
-  --surface:#101827;
+  --surface:#111927;
   --surface-soft:#182338;
   --surface-card:#1d2a40;
   --text-main:#e8edf2;
   --text-muted:#a9b6c8;
   --edge:#34445b;
-  --paper:#101827;
+  --paper:#111927;
   --cream:#182338;
   --ink:#e8edf2;
   --muted:#a9b6c8;
@@ -243,7 +243,7 @@ body:has(#theme-toggle:checked){
   --orange:#c5e86c;
 }
 body:has(#theme-toggle:checked) .site-header{
-  background:color-mix(in srgb,#101827 94%,transparent);
+  background:color-mix(in srgb,#111927 94%,transparent);
   border-color:#34445b;
 }
 body:has(#theme-toggle:checked) .brand-mark,
@@ -313,7 +313,7 @@ body:has(#theme-toggle:checked) .home-marquee{
 }
 body:has(#theme-toggle:checked) .about-mark{
   background:#c5e86c;
-  color:#101827;
+  color:#111927;
 }
 body:has(#theme-toggle:checked) .hero-photo-small,
 body:has(#theme-toggle:checked) .hero-photo-tomato,
