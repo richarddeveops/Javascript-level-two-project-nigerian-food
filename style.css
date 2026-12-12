@@ -222,3 +222,197 @@ body:has(#theme-toggle:checked) .about-mark{background:#d9e7a4;color:#263d2c}
  .hero-art .hero-note{transform:translate3d(15px,10px,92px) rotate(10deg)}
  .hero-art .hero-stamp{transform:translate3d(-8px,-8px,100px) rotate(-14deg)}
 }
+
+
+/* INDIGO MARKET — selected dark palette */
+body:has(#theme-toggle:checked){
+  color-scheme:dark;
+  --surface:#101827;
+  --surface-soft:#182338;
+  --surface-card:#1d2a40;
+  --text-main:#e8edf2;
+  --text-muted:#a9b6c8;
+  --edge:#34445b;
+  --paper:#101827;
+  --cream:#182338;
+  --ink:#e8edf2;
+  --muted:#a9b6c8;
+  --line:#34445b;
+  --green:#24344a;
+  --lime:#c5e86c;
+  --orange:#c5e86c;
+}
+body:has(#theme-toggle:checked) .site-header{
+  background:color-mix(in srgb,#101827 94%,transparent);
+  border-color:#34445b;
+}
+body:has(#theme-toggle:checked) .brand-mark,
+body:has(#theme-toggle:checked) .nav-cta,
+body:has(#theme-toggle:checked) .primary-button,
+body:has(#theme-toggle:checked) .modal-save.saved{
+  background:#24344a;
+  color:#e8edf2;
+}
+body:has(#theme-toggle:checked) .theme-switch-track{
+  background:#24344a;
+  color:#c5e86c;
+}
+body:has(#theme-toggle:checked) .theme-switch input:checked+.theme-switch-track:after{
+  background:#c5e86c;
+}
+body:has(#theme-toggle:checked) .hero-link,
+body:has(#theme-toggle:checked) .feature-action,
+body:has(#theme-toggle:checked) .clear-button,
+body:has(#theme-toggle:checked) .text-button{
+  color:#c5e86c;
+  border-color:#c5e86c;
+}
+body:has(#theme-toggle:checked) .section-heading h2 em,
+body:has(#theme-toggle:checked) .home-intro h2 em,
+body:has(#theme-toggle:checked) .story-copy h2 em,
+body:has(#theme-toggle:checked) .about-details h2 em,
+body:has(#theme-toggle:checked) .page-intro h1 em,
+body:has(#theme-toggle:checked) .editorial-hero h1 em,
+body:has(#theme-toggle:checked) .closing-banner h2 em{
+  color:#c5e86c;
+}
+body:has(#theme-toggle:checked) .filter-panel,
+body:has(#theme-toggle:checked) .hero,
+body:has(#theme-toggle:checked) .page-intro,
+body:has(#theme-toggle:checked) .editorial-hero,
+body:has(#theme-toggle:checked) .story-quote{
+  background:#182338;
+}
+body:has(#theme-toggle:checked) .search-wrap,
+body:has(#theme-toggle:checked) .search-wrap input,
+body:has(#theme-toggle:checked) .filter-controls select{
+  background:#1d2a40;
+  color:#e8edf2;
+  border-color:#34445b;
+}
+body:has(#theme-toggle:checked) .food-category,
+body:has(#theme-toggle:checked) .save-button,
+body:has(#theme-toggle:checked) .modal-close{
+  background:#24344a;
+  color:#e8edf2;
+}
+body:has(#theme-toggle:checked) .food-badges span,
+body:has(#theme-toggle:checked) .ingredient-list span,
+body:has(#theme-toggle:checked) .status-icon{
+  background:#24344a;
+  color:#c5e86c;
+}
+body:has(#theme-toggle:checked) .food-badges .hot{
+  background:#3b3440;
+  color:#f2c4a8;
+}
+body:has(#theme-toggle:checked) .about-statement,
+body:has(#theme-toggle:checked) .closing-banner,
+body:has(#theme-toggle:checked) .home-marquee{
+  background:#24344a;
+}
+body:has(#theme-toggle:checked) .about-mark{
+  background:#c5e86c;
+  color:#101827;
+}
+body:has(#theme-toggle:checked) .hero-photo-small,
+body:has(#theme-toggle:checked) .hero-photo-tomato,
+body:has(#theme-toggle:checked) .hero-photo-spice,
+body:has(#theme-toggle:checked) .hero-photo-avocado{
+  border-color:#182338;
+}
+
+/* Scroll-driven exploded collage: ingredients spread apart as the hero enters view. */
+.hero-art{
+  view-timeline-name:--food-collage-view;
+  view-timeline-axis:block;
+}
+.hero-art .hero-photo-main,
+.hero-art .hero-photo-tomato,
+.hero-art .hero-photo-spice,
+.hero-art .hero-photo-avocado,
+.hero-art .hero-photo-small,
+.hero-art .hero-note,
+.hero-art .hero-stamp{
+  animation-duration:1s;
+  animation-timing-function:cubic-bezier(.2,.75,.25,1);
+  animation-fill-mode:both;
+  animation-timeline:--food-collage-view;
+  animation-range:entry 0% cover 48%;
+}
+@keyframes collage-main-separate{
+  from{transform:translate3d(0,0,0) scale(.94);filter:saturate(.88)}
+  to{transform:translate3d(0,0,8px) scale(1.025);filter:saturate(1.08)}
+}
+@keyframes collage-tomato-separate{
+  from{transform:translate3d(0,0,0) rotate(0)}
+  to{transform:translate3d(-35px,-30px,115px) rotate(-18deg)}
+}
+@keyframes collage-spice-separate{
+  from{transform:translate3d(0,0,0) rotate(0)}
+  to{transform:translate3d(39px,-34px,125px) rotate(18deg)}
+}
+@keyframes collage-avocado-separate{
+  from{transform:translate3d(0,0,0) rotate(0)}
+  to{transform:translate3d(-38px,34px,112px) rotate(-17deg)}
+}
+@keyframes collage-small-separate{
+  from{transform:translate3d(0,0,0) scale(.92)}
+  to{transform:translate3d(0,25px,85px) rotate(10deg)}
+}
+@keyframes collage-note-separate{
+  from{transform:translate3d(0,0,0) rotate(9deg)}
+  to{transform:translate3d(28px,20px,130px) rotate(17deg)}
+}
+@keyframes collage-stamp-separate{
+  from{transform:translate3d(0,0,0) rotate(-12deg)}
+  to{transform:translate3d(-17px,-15px,140px) rotate(-20deg)}
+}
+.hero-art .hero-photo-main{animation-name:collage-main-separate}
+.hero-art .hero-photo-tomato{animation-name:collage-tomato-separate}
+.hero-art .hero-photo-spice{animation-name:collage-spice-separate}
+.hero-art .hero-photo-avocado{animation-name:collage-avocado-separate}
+.hero-art .hero-photo-small{animation-name:collage-small-separate}
+.hero-art .hero-note{animation-name:collage-note-separate}
+.hero-art .hero-stamp{animation-name:collage-stamp-separate}
+
+/* No hover dependency: the collage responds to scrolling on mouse, touch and keyboard devices. */
+.hero-art:hover .hero-photo-main,
+.hero-art:hover .hero-photo-tomato,
+.hero-art:hover .hero-photo-spice,
+.hero-art:hover .hero-photo-avocado,
+.hero-art:hover .hero-photo-small,
+.hero-art:hover .hero-note,
+.hero-art:hover .hero-stamp{
+  filter:none;
+  box-shadow:inherit;
+}
+@media(max-width:768px){
+  @keyframes collage-tomato-separate{to{transform:translate3d(-20px,-18px,70px) rotate(-12deg)}}
+  @keyframes collage-spice-separate{to{transform:translate3d(22px,-18px,78px) rotate(12deg)}}
+  @keyframes collage-avocado-separate{to{transform:translate3d(-20px,18px,68px) rotate(-11deg)}}
+  @keyframes collage-small-separate{to{transform:translate3d(0,14px,45px) rotate(7deg)}}
+  @keyframes collage-note-separate{to{transform:translate3d(14px,10px,75px) rotate(15deg)}}
+  @keyframes collage-stamp-separate{to{transform:translate3d(-8px,-8px,85px) rotate(-18deg)}}
+}
+@supports not (animation-timeline:view()){
+  .hero-art .hero-photo-main{transform:translate3d(0,0,8px) scale(1.025)}
+  .hero-art .hero-photo-tomato{transform:translate3d(-35px,-30px,115px) rotate(-18deg)}
+  .hero-art .hero-photo-spice{transform:translate3d(39px,-34px,125px) rotate(18deg)}
+  .hero-art .hero-photo-avocado{transform:translate3d(-38px,34px,112px) rotate(-17deg)}
+  .hero-art .hero-photo-small{transform:translate3d(0,25px,85px) rotate(10deg)}
+  .hero-art .hero-note{transform:translate3d(28px,20px,130px) rotate(17deg)}
+  .hero-art .hero-stamp{transform:translate3d(-17px,-15px,140px) rotate(-20deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-art .hero-photo-main,
+  .hero-art .hero-photo-tomato,
+  .hero-art .hero-photo-spice,
+  .hero-art .hero-photo-avocado,
+  .hero-art .hero-photo-small,
+  .hero-art .hero-note,
+  .hero-art .hero-stamp{
+    animation:none!important;
+    transform:none!important;
+  }
+}
