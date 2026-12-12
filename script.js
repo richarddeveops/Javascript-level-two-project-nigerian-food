@@ -332,7 +332,7 @@ function showFoodDetails(foodIndex) {
     }
 }
 
-async function showFoodDetailsById(foodId) {
+function showFoodDetailsById(foodId) {
     let food = allFoods.find(function (item) {
         return item.id === foodId;
     });
@@ -343,20 +343,6 @@ async function showFoodDetailsById(foodId) {
 
     selectedFood = food;
     let detailFood = food;
-    let response = await fetch(apiUrl + "/" + foodId);
-
-    if (response.ok) {
-        let result = await response.json();
-
-        if (result.data) {
-            detailFood = result.data;
-        } else if (result.food) {
-            detailFood = result.food;
-        } else if (result.id) {
-            detailFood = result;
-        }
-    }
-
     selectedFood = detailFood;
     let ingredients = detailFood.ingredients;
     let ingredientHtml = "";
