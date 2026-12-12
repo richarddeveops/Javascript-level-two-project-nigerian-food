@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover Nigerian dishes, ingredients, cooking times and food traditions.">
+<title>Explore Nigerian Dishes — ChopLife</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body onkeydown="closeModalWithEscape(event)">
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="index.html" aria-label="ChopLife home"><span class="brand-mark">C</span><span>chop<span class="brand-accent">life</span><small>THE NIGERIAN FOOD GUIDE</small></span></a>
+<nav class="header-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="explore.html" aria-current="page">Explore</a><a href="food-stories.html">Food stories</a><a href="about.html">About</a><button class="favorites-nav" id="favoritesButton" onclick="toggleFavoritesView()"><span aria-hidden="true">♡</span> Saved <b id="favoriteCount">0</b></button></nav>
+<label class="theme-switch" for="theme-toggle" title="Switch theme"><input type="checkbox" id="theme-toggle"><span class="theme-switch-track"><span>☼</span><span>☾</span></span></label>
+</div>
+</header>
+<main id="home">
+<section class="page-intro explore-hero">
+<div class="explore-hero-copy">
+<p class="eyebrow">THE CHOPLIFE DIRECTORY</p>
+<h1>Find something<br><em>delicious.</em></h1>
+<p>Thirty Nigerian favourites. Their ingredients, origins and stories — all in one place.</p>
+<a class="hero-link" href="#explore">Browse the dishes <span class="button-icon">↘</span></a>
+</div>
+<div class="explore-showcase" aria-label="Floating showcase of Nigerian dishes">
+<div class="showcase-halo"></div>
+<div class="showcase-dish showcase-jollof"><img src="assets/images/jollof%20rice.jpeg" alt="A plate of Nigerian jollof rice"></div>
+<div class="showcase-dish showcase-suya"><img src="assets/images/suya.jpeg" alt="Nigerian suya skewers"></div>
+<div class="showcase-dish showcase-pounded"><img src="assets/images/pounded-yam.jpeg" alt="Pounded yam served with soup"></div>
+<div class="showcase-dish showcase-akara"><img src="assets/images/akara.jpeg" alt="Fresh Nigerian akara"></div>
+<div class="showcase-badge showcase-count"><span>30</span><small>Nigerian dishes</small></div>
+<div class="showcase-badge showcase-course"><span class="badge-dot"></span>Main course</div>
+<div class="showcase-badge showcase-spicy"><span class="badge-flame">✳</span>Spicy favourites</div>
+</div>
+</section>
+<section class="explore-section" id="explore">
+<div class="section-heading">
+<div><p class="eyebrow">THE FOOD DIRECTORY</p><h2 id="sectionTitle">Find your next <em>favourite.</em></h2></div>
+<p class="section-description">Search, filter and learn about the meals, ingredients and flavours of Nigeria.</p>
+</div>
+<div class="filter-panel">
+<div class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="text" placeholder="Search dishes or ingredients..." onkeyup="searchFoods()" aria-label="Search Nigerian dishes"></div>
+<div class="filter-controls">
+<label><span>Category</span><select id="categoryFilter" onchange="filterFoods()"><option value="">All categories</option></select></label>
+<label><span>Region</span><select id="regionFilter" onchange="filterFoods()"><option value="">All regions</option></select></label>
+<label class="check-filter"><input id="vegetarianFilter" type="checkbox" onchange="filterFoods()"><span>Vegetarian</span></label>
+<label class="check-filter"><input id="spicyFilter" type="checkbox" onchange="filterFoods()"><span>Spicy</span></label>
+<button class="clear-button" onclick="clearFilters()">Clear all ↗</button>
+</div>
+</div>
+<div class="results-line"><p id="resultsText">Loading Nigerian dishes...</p><div class="results-actions"><span id="activeViewLabel">ALL DISHES</span><button id="removeFavoritesButton" class="clear-button" style="display:none" onclick="clearFavorites()">Remove all saved ↗</button></div></div>
+<div id="loadingState" class="status-state"><div class="loader"></div><p>Bringing the good stuff to the table...</p></div>
+<div id="errorState" class="status-state" style="display:none"><div class="status-icon">!</div><h3>We couldn't reach the kitchen.</h3><p id="errorMessage">Please check your connection and try again.</p><button class="primary-button" onclick="getFoods()">Try again</button></div>
+<div id="emptyState" class="status-state" style="display:none"><div class="status-icon">⌕</div><h3>No dishes found</h3><p>Try changing your search or clearing some filters.</p><button class="text-button" onclick="clearFilters()">Clear filters</button></div>
+<div id="foodGrid" class="food-grid"></div>
+<div class="load-more-wrap" id="loadMoreWrap" style="display:none"><button class="text-button" onclick="showAllFoods()">Show all dishes <span class="button-icon">↓</span></button></div>
+</section>
+<section class="closing-banner"><div><p class="eyebrow">A LITTLE MORE THAN A MEAL</p><h2>Every dish has<br>a <em>story to tell.</em></h2></div><p>Keep exploring the flavours, traditions and ingredients that bring our tables together.</p><a href="index.html">BACK HOME <span>↑</span></a></section>
+</main>
+<footer class="site-footer"><a class="footer-brand" href="index.html">chop<span>life.</span></a><p>Celebrating the flavours of Nigeria.</p><small>BUILT WITH LOVE & A LITTLE PEPPER · 2026</small></footer>
+<div id="foodModal" class="modal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="modalFoodName">
+<div class="modal-panel"><button class="modal-close" onclick="closeFoodModal()" aria-label="Close details">×</button><div id="modalContent"></div></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
