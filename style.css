@@ -739,3 +739,23 @@ body:not(:has(#theme-toggle:checked)) .favorites-nav,
 body:not(:has(#theme-toggle:checked)) .feature-card{
   border-color:var(--edge);
 }
+
+/* FINAL COMPLIANCE — visible keyboard focus without changing the established art direction */
+.food-card:focus-visible,
+.food-image:focus-visible,
+.food-title-row h3:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible{
+  outline:3px solid #c5e86c;
+  outline-offset:4px;
+}
+.food-card[role="button"]{cursor:pointer}
+.food-card[role="button"]:focus-visible{outline:3px solid #c5e86c;outline-offset:5px}
+.food-image[role="button"],.food-title-row h3[role="button"]{cursor:pointer}
+.modal[aria-hidden="true"]{visibility:hidden}
+.modal[aria-hidden="false"]{visibility:visible}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
