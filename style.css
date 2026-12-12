@@ -738,3 +738,6 @@ html{scroll-padding-top:100px}
   .hero-art:hover .hero-stamp{transform:translate3d(-9px,-8px,76px) rotate(-17deg)}
 }
 @media(prefers-reduced-motion:reduce){.hero-art .hero-photo,.hero-art .hero-note,.hero-art .hero-stamp{transition:none!important}}
+
+/* High-contrast lime accent for the restored hero headline word. */
+.home-hero h1 em{color:#819b38}
