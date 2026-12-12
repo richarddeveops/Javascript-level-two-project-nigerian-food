@@ -10,12 +10,12 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body onkeydown="closeModalWithEscape(event)">
+<body onload="loadTheme()" onkeydown="closeModalWithEscape(event)">
 <header class="site-header">
 <div class="header-inner">
 <a class="brand" href="index.html" aria-label="ChopLife home"><span class="brand-mark">C</span><span>chop<span class="brand-accent">life</span><small>THE NIGERIAN FOOD GUIDE</small></span></a>
 <nav class="header-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="explore.html" aria-current="page">Explore</a><a href="food-stories.html">Food stories</a><a href="about.html">About</a><button class="favorites-nav" id="favoritesButton" onclick="toggleFavoritesView()"><span aria-hidden="true">♡</span> Saved <b id="favoriteCount">0</b></button></nav>
-<label class="theme-switch" for="theme-toggle" title="Switch theme"><input type="checkbox" id="theme-toggle"><span class="theme-switch-track"><span>☼</span><span>☾</span></span></label>
+<label class="theme-switch" for="theme-toggle" title="Switch theme"><input type="checkbox" id="theme-toggle" onchange="saveTheme()"><span class="theme-switch-track"><span>☼</span><span>☾</span></span></label>
 </div>
 </header>
 <main id="home">
@@ -48,6 +48,7 @@
 <div id="foodModal" class="modal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="modalFoodName">
 <div class="modal-panel"><button class="modal-close" onclick="closeFoodModal()" aria-label="Close details">×</button><div id="modalContent"></div></div>
 </div>
+<script src="theme.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
