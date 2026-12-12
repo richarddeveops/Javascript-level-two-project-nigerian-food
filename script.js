@@ -189,6 +189,42 @@ function displayFoods() {
 }
 
 function getFoodImage(food) {
+    let foodImages = {
+        1: "jollof rice.jpeg",
+        2: "egusi-soup.jpeg",
+        3: "pounded-yam.jpeg",
+        4: "suya.jpeg",
+        5: "akara.jpeg",
+        6: "moi-moi.jpeg",
+        7: "efo-riro.jpeg",
+        8: "fried-rice.jpeg",
+        9: "pepper-soup.jpeg",
+        10: "amala.jpeg",
+        11: "boli.jpeg",
+        12: "ofada-rice.jpeg",
+        13: "edikang-ikong.jpeg",
+        14: "tuwo-shikafa.jpeg",
+        15: "puff-puff.jpeg",
+        16: "oha-soup.jpeg",
+        17: "chin-chin.jpeg",
+        18: "afang-soup.jpeg",
+        19: "nkwobi.jpeg",
+        20: "ewa-agoyin.jpeg",
+        21: "gizdodo.jpeg",
+        22: "okro-soup.jpeg",
+        23: "banger-soup.jpeg",
+        24: "masa.jpeg",
+        25: "abacha(african salad).jpeg",
+        26: "ofensala (white soup).jpeg",
+        27: "dodo (fried plantain).jpeg",
+        28: "miyan kuka.jpeg",
+        29: "asaro(yam porridge).jpeg",
+        30: "yamarita (egg-coated yam).jpeg"
+    };
+
+    if (foodImages[food.id]) {
+        return "assets/images/" + foodImages[food.id];
+    }
     if (food.image) {
         return food.image;
     }
