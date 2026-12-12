@@ -1,0 +1,22 @@
+name: Final compliance checks
+
+on:
+  push:
+    branches:
+      - fix/final-compliance
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: node --check script.js && node --check scripts/verify-api.mjs
+      - name: Verify all 30 API records and detail endpoints
+        run: node scripts/verify-api.mjs

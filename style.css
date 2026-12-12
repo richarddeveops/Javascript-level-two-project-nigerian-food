@@ -155,7 +155,6 @@ button:active{transform:scale(.96)}
 .feature-card:hover{transform:translateY(-7px);box-shadow:0 22px 45px #17201922}.feature-card:hover:before{transform:scale(1.07);filter:saturate(1.12)}
 .feature-explore:before{background-image:linear-gradient(180deg,#17201912,#172019b8),url('assets/images/suya.jpeg')}.feature-stories:before{background-image:linear-gradient(180deg,#17201912,#172019b8),url('assets/images/egusi-soup.jpeg')}.feature-about:before{background-image:linear-gradient(180deg,#17201912,#172019b8),url('assets/images/masa.jpeg')}
 .feature-number{font-size:8px;letter-spacing:1.5px;font-weight:700;color:white}.feature-card h3{font:700 clamp(31px,3.2vw,43px)/1 var(--serif);color:white;margin:0 0 22px}.feature-card h3 em{color:#d9e7a4}.feature-action{font-size:10px;font-weight:700;color:white;border-top:1px solid #ffffff65;padding-top:13px;display:flex;justify-content:space-between}.feature-action b{font-size:17px}
-.home-marquee{overflow:hidden;display:flex;background:var(--green);color:#f5f2e7;padding:19px 0;white-space:nowrap}.home-marquee div{font-size:11px;letter-spacing:2px;font-weight:700;flex:none;min-width:100%;animation:food-marquee 34s linear infinite}@keyframes food-marquee{to{transform:translateX(-100%)}}
 .page-intro,.editorial-hero{background:var(--surface-soft);padding:95px max(8vw,40px) 85px}.page-intro h1,.editorial-hero h1{font:700 clamp(55px,7vw,88px)/.98 var(--serif);letter-spacing:-3px;margin:0}.page-intro h1 em,.editorial-hero h1 em{color:var(--green)}.page-intro>p:not(.eyebrow),.editorial-hero>p:not(.eyebrow){font-size:14px;line-height:1.8;max-width:510px;color:var(--muted);margin:20px 0 25px}
 .story-feature{max-width:1160px;margin:100px auto;display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center;padding:0 34px}.story-reverse .story-image{order:2}.story-reverse .story-copy{order:1}.story-image{height:440px;border-radius:8px;background-size:cover;background-position:center;box-shadow:0 24px 55px #1720191b;transition:transform .6s cubic-bezier(.22,1,.36,1)}.story-image:hover{transform:translateY(-6px) rotate(-1deg)}.story-jollof{background-image:url('assets/images/jollof%20rice.jpeg')}.story-soup{background-image:url('assets/images/egusi-soup.jpeg')}
 .story-copy h2{font-size:clamp(40px,4.6vw,60px);margin-bottom:20px}.story-copy>p:not(.eyebrow){font-size:13px;line-height:1.95;color:var(--muted);max-width:440px;margin-bottom:25px}.story-quote{background:var(--surface-soft);text-align:center;padding:75px 25px;margin:100px 0}.story-quote>span{font:700 70px var(--serif);color:var(--orange)}.story-quote p{font:600 clamp(25px,3vw,38px)/1.35 var(--serif);max-width:760px;margin:20px auto}.story-quote small{font-size:8px;letter-spacing:2px;color:var(--muted);font-weight:700}
@@ -163,7 +162,7 @@ button:active{transform:scale(.96)}
 body:has(#theme-toggle:checked) .home-intro h2 em,body:has(#theme-toggle:checked) .story-copy h2 em,body:has(#theme-toggle:checked) .about-details h2 em,body:has(#theme-toggle:checked) .page-intro h1 em,body:has(#theme-toggle:checked) .editorial-hero h1 em{color:#c4dc9a}
 @media(max-width:850px){.header-inner{padding:0 20px}.header-nav{gap:13px}.header-nav>a{font-size:11px}.hero-art{height:370px}.home-hero{min-height:0}.feature-grid{grid-template-columns:1fr 1fr}.feature-explore{grid-row:span 2}.home-intro{gap:35px}.story-feature{gap:35px}.story-image{height:350px}.about-layout{gap:40px}}
 @media(max-width:650px){.site-header{height:auto;min-height:70px}.header-inner{padding:12px 17px;flex-wrap:wrap;gap:12px}.brand{font-size:19px}.brand-mark{width:33px;height:33px}.header-nav{order:3;width:100%;justify-content:space-between;gap:7px;padding:5px 0 2px}.header-nav>a{font-size:10px}.header-nav .nav-cta{padding:8px 10px}.theme-switch{margin-left:auto}.home-hero{padding:60px 24px 75px;display:block}.hero h1{font-size:64px}.hero-art{height:305px;margin:48px auto 0;max-width:390px}.hero-photo-main{width:66%;height:78%;right:14%;top:10%}.hero-photo-tomato{width:26%;height:25%;left:-1%;top:-2%}.hero-photo-spice{width:24%;height:24%;right:-1%;top:0}.hero-photo-avocado{width:26%;height:25%;left:-2%;bottom:-1%}.hero-photo-small{left:35%;width:29%;height:28%}.hero-note{width:84px;height:84px;right:-2%;bottom:8%}.hero-note span{font-size:25px}.hero-stamp{font-size:8px;left:7%}.collage-caption{font-size:6px;right:7%}.hero-bottom{left:24px;right:24px;bottom:16px;font-size:6px}.section-shell{padding-left:22px;padding-right:22px}.home-intro{display:block;padding-top:75px;padding-bottom:45px}.home-intro h2{font-size:43px}.home-intro>p{margin-top:22px;font-size:12px}.feature-grid{grid-template-columns:1fr;padding-bottom:70px}.feature-card,.feature-explore{min-height:300px;grid-row:auto}.page-intro,.editorial-hero{padding:75px 24px 65px}.page-intro h1,.editorial-hero h1{font-size:57px}.explore-section{padding:65px 20px 80px}.story-feature,.story-reverse{display:flex;flex-direction:column;gap:25px;margin:70px auto;padding:0 22px}.story-image{width:100%;height:290px;order:0!important}.story-copy{order:0!important}.story-copy h2{font-size:42px}.story-quote{margin:70px 0;padding:60px 23px}.about-layout{display:flex;flex-direction:column;gap:35px;margin:70px auto;padding:0 22px}.about-statement{min-height:310px;padding:30px}.about-statement p{font-size:22px;margin-top:35px}.about-values{grid-template-columns:1fr;gap:25px;padding:0 22px;margin-bottom:75px}}
-@media(prefers-reduced-motion:reduce){.home-marquee div{animation:none}.food-card{animation:none}.hero-art:hover .hero-photo-main,.hero-art:hover .hero-photo-tomato,.hero-art:hover .hero-photo-spice,.hero-art:hover .hero-photo-avocado,.hero-art:hover .hero-photo-small,.hero-art:hover .hero-note,.hero-art:hover .hero-stamp{transform:none}}
+@media(prefers-reduced-motion:reduce){.food-card{animation:none}.hero-art:hover .hero-photo-main,.hero-art:hover .hero-photo-tomato,.hero-art:hover .hero-photo-spice,.hero-art:hover .hero-photo-avocado,.hero-art:hover .hero-photo-small,.hero-art:hover .hero-note,.hero-art:hover .hero-stamp{transform:none}}
 
 /* Keep the page links visible in the compact mobile navigation. */
 @media(max-width:600px){
@@ -179,7 +178,6 @@ body:has(#theme-toggle:checked) .home-intro,
 body:has(#theme-toggle:checked) .feature-grid,
 body:has(#theme-toggle:checked) .story-feature,
 body:has(#theme-toggle:checked) .about-layout,
-body:has(#theme-toggle:checked) .about-values,
 body:has(#theme-toggle:checked) .explore-section{color:var(--ink)}
 body:has(#theme-toggle:checked) .feature-card{color:#f7f5ed}
 body:has(#theme-toggle:checked) .feature-card p,
@@ -196,7 +194,6 @@ body:has(#theme-toggle:checked) .closing-banner h2 em{color:#c4dc9a}
 body:has(#theme-toggle:checked) .filter-controls select,
 body:has(#theme-toggle:checked) .search-wrap input{background:#1b241d;color:#f2f0e7;border-color:#354137}
 body:has(#theme-toggle:checked) .food-title-row h3,
-body:has(#theme-toggle:checked) .about-values h3,
 body:has(#theme-toggle:checked) .story-copy h2{color:#f2f0e7}
 body:has(#theme-toggle:checked) .modal-body h2,
 body:has(#theme-toggle:checked) .modal-body h3{color:#f2f0e7}
@@ -307,8 +304,7 @@ body:has(#theme-toggle:checked) .food-badges .hot{
   color:#f2c4a8;
 }
 body:has(#theme-toggle:checked) .about-statement,
-body:has(#theme-toggle:checked) .closing-banner,
-body:has(#theme-toggle:checked) .home-marquee{
+body:has(#theme-toggle:checked) .closing-banner{
   background:#24344a;
 }
 body:has(#theme-toggle:checked) .about-mark{
@@ -321,102 +317,6 @@ body:has(#theme-toggle:checked) .hero-photo-spice,
 body:has(#theme-toggle:checked) .hero-photo-avocado{
   border-color:#182338;
 }
-
-/* Scroll-driven exploded collage: ingredients spread apart as the hero enters view. */
-.hero-art{
-  view-timeline-name:--food-collage-view;
-  view-timeline-axis:block;
-}
-.hero-art .hero-photo-main,
-.hero-art .hero-photo-tomato,
-.hero-art .hero-photo-spice,
-.hero-art .hero-photo-avocado,
-.hero-art .hero-photo-small,
-.hero-art .hero-note,
-.hero-art .hero-stamp{
-  animation-duration:1s;
-  animation-timing-function:cubic-bezier(.2,.75,.25,1);
-  animation-fill-mode:both;
-  animation-timeline:--food-collage-view;
-  animation-range:entry 0% cover 48%;
-}
-@keyframes collage-main-separate{
-  from{transform:translate3d(0,0,0) scale(.94);filter:saturate(.88)}
-  to{transform:translate3d(0,0,8px) scale(1.025);filter:saturate(1.08)}
-}
-@keyframes collage-tomato-separate{
-  from{transform:translate3d(0,0,0) rotate(0)}
-  to{transform:translate3d(-35px,-30px,115px) rotate(-18deg)}
-}
-@keyframes collage-spice-separate{
-  from{transform:translate3d(0,0,0) rotate(0)}
-  to{transform:translate3d(39px,-34px,125px) rotate(18deg)}
-}
-@keyframes collage-avocado-separate{
-  from{transform:translate3d(0,0,0) rotate(0)}
-  to{transform:translate3d(-38px,34px,112px) rotate(-17deg)}
-}
-@keyframes collage-small-separate{
-  from{transform:translate3d(0,0,0) scale(.92)}
-  to{transform:translate3d(0,25px,85px) rotate(10deg)}
-}
-@keyframes collage-note-separate{
-  from{transform:translate3d(0,0,0) rotate(9deg)}
-  to{transform:translate3d(28px,20px,130px) rotate(17deg)}
-}
-@keyframes collage-stamp-separate{
-  from{transform:translate3d(0,0,0) rotate(-12deg)}
-  to{transform:translate3d(-17px,-15px,140px) rotate(-20deg)}
-}
-.hero-art .hero-photo-main{animation-name:collage-main-separate}
-.hero-art .hero-photo-tomato{animation-name:collage-tomato-separate}
-.hero-art .hero-photo-spice{animation-name:collage-spice-separate}
-.hero-art .hero-photo-avocado{animation-name:collage-avocado-separate}
-.hero-art .hero-photo-small{animation-name:collage-small-separate}
-.hero-art .hero-note{animation-name:collage-note-separate}
-.hero-art .hero-stamp{animation-name:collage-stamp-separate}
-
-/* No hover dependency: the collage responds to scrolling on mouse, touch and keyboard devices. */
-.hero-art:hover .hero-photo-main,
-.hero-art:hover .hero-photo-tomato,
-.hero-art:hover .hero-photo-spice,
-.hero-art:hover .hero-photo-avocado,
-.hero-art:hover .hero-photo-small,
-.hero-art:hover .hero-note,
-.hero-art:hover .hero-stamp{
-  filter:none;
-  box-shadow:inherit;
-}
-@media(max-width:768px){
-  @keyframes collage-tomato-separate{to{transform:translate3d(-20px,-18px,70px) rotate(-12deg)}}
-  @keyframes collage-spice-separate{to{transform:translate3d(22px,-18px,78px) rotate(12deg)}}
-  @keyframes collage-avocado-separate{to{transform:translate3d(-20px,18px,68px) rotate(-11deg)}}
-  @keyframes collage-small-separate{to{transform:translate3d(0,14px,45px) rotate(7deg)}}
-  @keyframes collage-note-separate{to{transform:translate3d(14px,10px,75px) rotate(15deg)}}
-  @keyframes collage-stamp-separate{to{transform:translate3d(-8px,-8px,85px) rotate(-18deg)}}
-}
-@supports not (animation-timeline:view()){
-  .hero-art .hero-photo-main{transform:translate3d(0,0,8px) scale(1.025)}
-  .hero-art .hero-photo-tomato{transform:translate3d(-35px,-30px,115px) rotate(-18deg)}
-  .hero-art .hero-photo-spice{transform:translate3d(39px,-34px,125px) rotate(18deg)}
-  .hero-art .hero-photo-avocado{transform:translate3d(-38px,34px,112px) rotate(-17deg)}
-  .hero-art .hero-photo-small{transform:translate3d(0,25px,85px) rotate(10deg)}
-  .hero-art .hero-note{transform:translate3d(28px,20px,130px) rotate(17deg)}
-  .hero-art .hero-stamp{transform:translate3d(-17px,-15px,140px) rotate(-20deg)}
-}
-@media(prefers-reduced-motion:reduce){
-  .hero-art .hero-photo-main,
-  .hero-art .hero-photo-tomato,
-  .hero-art .hero-photo-spice,
-  .hero-art .hero-photo-avocado,
-  .hero-art .hero-photo-small,
-  .hero-art .hero-note,
-  .hero-art .hero-stamp{
-    animation:none!important;
-    transform:none!important;
-  }
-}
-
 
 /* EXPLORE HERO — editorial split layout and floating food showcase */
 .explore-hero{
@@ -739,3 +639,105 @@ body:not(:has(#theme-toggle:checked)) .favorites-nav,
 body:not(:has(#theme-toggle:checked)) .feature-card{
   border-color:var(--edge);
 }
+
+/* FINAL COMPLIANCE — visible keyboard focus without changing the established art direction */
+.food-card:focus-visible,
+.food-image:focus-visible,
+.food-title-row h3:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible{
+  outline:3px solid #c5e86c;
+  outline-offset:4px;
+}
+.food-card[role="button"]{cursor:pointer}
+.food-card[role="button"]:focus-visible{outline:3px solid #c5e86c;outline-offset:5px}
+.food-image[role="button"],.food-title-row h3[role="button"]{cursor:pointer}
+.modal[aria-hidden="true"]{visibility:hidden}
+.modal[aria-hidden="false"]{visibility:visible}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* FINAL LAYOUT POLISH — keep hero content clear of the sticky navigation. */
+html{scroll-padding-top:100px}
+#top,#explore,#stories,#about,#final-cta{scroll-margin-top:100px}
+.home-hero{
+  min-height:720px;
+  padding-top:clamp(125px,13vh,165px);
+  padding-bottom:105px;
+}
+@media(max-width:850px){
+  .home-hero{min-height:0;padding-top:115px;padding-bottom:95px}
+}
+@media(max-width:650px){
+  html{scroll-padding-top:118px}
+  #top,#explore,#stories,#about,#final-cta{scroll-margin-top:118px}
+  .home-hero{padding:100px 24px 88px}
+}
+
+/* Keep dynamically rendered dish cards in one predictable row-major grid.
+   The old card-rise transform could leave a clipped-looking strip mid-render. */
+#foodGrid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-auto-flow:row;
+  grid-auto-rows:min-content;
+  align-content:start;
+  overflow:visible;
+}
+#foodGrid>.food-card{
+  min-width:0;
+  min-height:0;
+  height:auto;
+  animation:none;
+}
+@media(max-width:850px){
+  #foodGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  #foodGrid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* One intentional three-column feature row sits immediately above the CTA. */
+.footer-features{
+  padding-top:30px;
+  padding-bottom:75px;
+}
+.footer-features .feature-card{min-height:315px}
+@media(max-width:850px){
+  .footer-features{padding-bottom:60px}
+}
+@media(max-width:650px){
+  .footer-features{grid-template-columns:1fr;padding-bottom:45px}
+  .footer-features .feature-card{min-height:260px;grid-row:auto}
+}
+
+
+/* HERO COLLAGE — reliable pointer hover exploded-view interaction */
+.hero-art{perspective:1100px;transform-style:preserve-3d}
+.hero-art .hero-photo,.hero-art .hero-note,.hero-art .hero-stamp{
+  transition:transform .65s cubic-bezier(.2,.8,.2,1),box-shadow .65s ease,filter .65s ease;
+  transform-style:preserve-3d;
+}
+.hero-art:hover .hero-photo-main{transform:translate3d(0,0,8px) scale(1.025);box-shadow:0 30px 62px rgba(32,37,31,.30)}
+.hero-art:hover .hero-photo-tomato{transform:translate3d(-29px,-25px,105px) rotate(-14deg);box-shadow:0 28px 54px rgba(20,25,18,.42);filter:saturate(1.14)}
+.hero-art:hover .hero-photo-spice{transform:translate3d(30px,-27px,115px) rotate(14deg);box-shadow:0 28px 54px rgba(20,25,18,.42);filter:saturate(1.14)}
+.hero-art:hover .hero-photo-avocado{transform:translate3d(-30px,27px,100px) rotate(-13deg);box-shadow:0 28px 54px rgba(20,25,18,.42);filter:saturate(1.14)}
+.hero-art:hover .hero-photo-small{transform:translate3d(0,20px,72px) rotate(8deg);box-shadow:0 25px 48px rgba(20,25,18,.36)}
+.hero-art:hover .hero-note{transform:translate3d(26px,18px,120px) rotate(17deg);box-shadow:0 25px 48px rgba(20,25,18,.38)}
+.hero-art:hover .hero-stamp{transform:translate3d(-16px,-13px,125px) rotate(-19deg);text-shadow:0 8px 18px rgba(20,25,18,.18)}
+@media(max-width:768px){
+  .hero-art:hover .hero-photo-tomato{transform:translate3d(-17px,-15px,66px) rotate(-10deg)}
+  .hero-art:hover .hero-photo-spice{transform:translate3d(18px,-16px,72px) rotate(10deg)}
+  .hero-art:hover .hero-photo-avocado{transform:translate3d(-17px,16px,62px) rotate(-9deg)}
+  .hero-art:hover .hero-photo-small{transform:translate3d(0,12px,42px) rotate(6deg)}
+  .hero-art:hover .hero-note{transform:translate3d(13px,10px,70px) rotate(14deg)}
+  .hero-art:hover .hero-stamp{transform:translate3d(-9px,-8px,76px) rotate(-17deg)}
+}
+@media(prefers-reduced-motion:reduce){.hero-art .hero-photo,.hero-art .hero-note,.hero-art .hero-stamp{transition:none!important}}
+
+/* High-contrast lime accent for the restored hero headline word. */
+.home-hero h1 em{color:#819b38}
