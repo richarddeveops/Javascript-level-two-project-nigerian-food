@@ -604,3 +604,82 @@ body:has(#theme-toggle:checked) .hero-photo-avocado{
   .explore-showcase:hover .showcase-spicy{transform:none}
   .food-card:hover{translate:0 0}
 }
+
+
+/* REFINED EXPLODED SHOWCASE — stronger separation, polished badges and safe mobile bounds */
+.explore-showcase:hover .showcase-jollof{
+  transform:translate3d(0,0,38px) scale(1.04);
+  box-shadow:0 22px 40px rgba(0,0,0,.6);
+}
+.explore-showcase:hover .showcase-suya{
+  transform:translate3d(-32px,-29px,115px) rotate(-13deg);
+  box-shadow:0 22px 40px rgba(0,0,0,.6);
+}
+.explore-showcase:hover .showcase-pounded{
+  transform:translate3d(33px,-30px,125px) rotate(13deg);
+  box-shadow:0 22px 40px rgba(0,0,0,.6);
+}
+.explore-showcase:hover .showcase-akara{
+  transform:translate3d(-30px,32px,108px) rotate(-11deg);
+  box-shadow:0 22px 40px rgba(0,0,0,.6);
+}
+
+/* The count and spicy badges are the two lower-right floating labels. */
+.showcase-count,
+.showcase-spicy{
+  padding:13px 17px;
+  border:1px solid rgba(163,230,53,.35);
+  box-shadow:0 14px 32px rgba(9,17,29,.28);
+}
+.showcase-count{animation:badge-soft-float 5.2s ease-in-out 0s infinite}
+.showcase-spicy{animation:badge-soft-float 5.8s ease-in-out -2.1s infinite}
+@keyframes badge-soft-float{
+  0%,100%{translate:0 0}
+  50%{translate:0 -8px}
+}
+
+/* Keep the hover treatment consistent and slightly tighter than the first pass. */
+.food-card{
+  transition:translate .38s cubic-bezier(.22,1,.36,1),box-shadow .38s ease,outline-color .38s ease;
+}
+.food-card:hover{
+  translate:0 -5px;
+  outline-color:rgba(197,232,108,.68);
+  box-shadow:0 0 0 3px rgba(197,232,108,.1),0 18px 34px rgba(9,17,29,.16);
+}
+.food-card:hover .food-image{transform:scale(1.05)}
+
+/* Constrain the collage itself and its exploded offsets on narrow screens. */
+@media(max-width:768px){
+  .explore-hero{overflow:hidden}
+  .explore-showcase{
+    width:min(100%,460px);
+    min-width:0;
+    max-width:100%;
+    justify-self:center;
+  }
+  .explore-showcase:hover .showcase-jollof{
+    transform:translate3d(0,0,28px) scale(1.04);
+  }
+  .explore-showcase:hover .showcase-suya{
+    transform:translate3d(-9px,-9px,54px) rotate(-4deg);
+  }
+  .explore-showcase:hover .showcase-pounded{
+    transform:translate3d(9px,-9px,58px) rotate(4deg);
+  }
+  .explore-showcase:hover .showcase-akara{
+    transform:translate3d(-9px,9px,50px) rotate(-4deg);
+  }
+  .showcase-count,.showcase-spicy{padding:9px 12px}
+}
+@media(max-width:420px){
+  .explore-showcase{width:100%;height:270px}
+  .showcase-count,.showcase-spicy{padding:8px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .showcase-count,.showcase-spicy{animation:none}
+  .explore-showcase:hover .showcase-jollof,
+  .explore-showcase:hover .showcase-suya,
+  .explore-showcase:hover .showcase-pounded,
+  .explore-showcase:hover .showcase-akara{transform:none}
+}
