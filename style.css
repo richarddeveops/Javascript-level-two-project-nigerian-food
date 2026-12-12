@@ -16,3 +16,66 @@
 @media(max-width:850px){.hero{padding-left:6vw;padding-right:6vw;min-height:520px}.hero-art{height:340px}.food-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-heading{gap:25px}.filter-controls{gap:15px}.closing-banner{padding-left:7vw;padding-right:7vw}}
 @media(max-width:600px){.site-header{height:70px}.header-inner{padding:0 19px}.brand{font-size:20px}.brand-mark{width:34px;height:34px}.header-nav{gap:14px}.header-nav>a{display:none}.favorites-nav{font-size:11px;padding:8px 11px}.hero{display:block;padding:65px 25px 65px;min-height:0}.hero-content{margin:0}.hero h1{font-size:65px}.hero-copy{font-size:13px;max-width:330px}.hero-art{height:280px;margin:48px auto 0;max-width:390px}.hero-photo-main{width:72%;height:91%}.hero-photo-small{width:40%;height:43%}.hero-note{width:88px;height:88px}.hero-note span{font-size:25px}.hero-stamp{font-size:8px}.hero-bottom{left:25px;right:25px;bottom:18px;font-size:7px}.explore-section{padding:75px 20px 80px}.section-heading{display:block;margin-bottom:27px}.section-heading h2{font-size:43px}.section-description{margin-top:15px;font-size:12px}.filter-panel{padding:12px}.filter-controls{gap:15px 12px}.filter-controls label:not(.check-filter){min-width:calc(50% - 10px)}.filter-controls select{max-width:100%;width:100%}.clear-button{margin-left:0}.food-grid{grid-template-columns:1fr;gap:28px}.food-image-wrap{height:250px}.food-description{min-height:0}.results-line{margin-top:20px}.closing-banner{display:block;padding:55px 25px}.closing-banner h2{font-size:51px}.closing-banner>p{margin:25px 0}.site-footer{padding:28px 20px;flex-wrap:wrap}.site-footer p{order:3;width:100%;margin:0}.site-footer small{font-size:7px}.modal{padding:10px}.modal-panel{padding:14px;max-height:94vh}.modal-image{height:210px}.modal-body h2{font-size:31px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* HERO COLLAGE — layered, CSS-only exploded interaction */
+.hero-art{perspective:1100px;transform-style:preserve-3d;isolation:isolate}
+.hero-photo{transform-style:preserve-3d;will-change:transform,filter;transition:transform .5s cubic-bezier(.22,1,.36,1),filter .5s ease;backface-visibility:hidden}
+.hero-photo-main{z-index:1;transform:translateZ(0);box-shadow:0 22px 48px #29351e26}
+.hero-photo-small{z-index:3;left:34%;bottom:1%;width:32%;height:34%;border-width:7px;transform:translateZ(18px)}
+.hero-photo-tomato,.hero-photo-spice,.hero-photo-avocado{display:block;z-index:4;border:6px solid var(--cream);border-radius:50%;background-size:cover;background-position:center;box-shadow:0 16px 34px #20251f35;filter:saturate(.96)}
+.hero-photo-tomato{width:27%;height:29%;left:1%;top:2%;background-image:url('assets/images/jollof%20rice.jpeg');transform:translate3d(0,0,28px) rotate(-5deg)}
+.hero-photo-spice{width:25%;height:27%;right:0;top:2%;background-image:url('assets/images/pepper-soup.jpeg');transform:translate3d(0,0,34px) rotate(5deg)}
+.hero-photo-avocado{width:29%;height:29%;left:0;bottom:0;background-image:url('assets/images/abacha(african%20salad).jpeg');transform:translate3d(0,0,32px) rotate(-4deg)}
+.hero-note{z-index:5;box-shadow:0 13px 30px #315b3c20;animation:choplife-float 4.8s ease-in-out infinite}
+.hero-stamp{z-index:5;animation:choplife-float 5.6s ease-in-out -1.2s infinite}
+@keyframes choplife-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.hero-art:hover .hero-photo-main{transform:translate3d(0,0,4px) scale(1.018);filter:saturate(1.06);box-shadow:0 28px 58px #20251f30}
+.hero-art:hover .hero-photo-tomato{transform:translate3d(-12px,-16px,72px) rotate(-10deg);filter:saturate(1.12);box-shadow:0 24px 42px #20251f45}
+.hero-art:hover .hero-photo-spice{transform:translate3d(13px,-17px,82px) rotate(10deg);filter:saturate(1.12);box-shadow:0 24px 42px #20251f45}
+.hero-art:hover .hero-photo-avocado{transform:translate3d(-14px,13px,68px) rotate(-9deg);filter:saturate(1.12);box-shadow:0 24px 42px #20251f45}
+.hero-art:hover .hero-photo-small{transform:translate3d(0,10px,40px) scale(1.025)}
+.hero-art:hover .hero-note{transform:translate3d(12px,10px,55px) rotate(13deg)}
+.hero-art:hover .hero-stamp{transform:translate3d(-8px,-7px,48px) rotate(-16deg)}
+.hero-link{display:inline-flex;align-items:center;gap:0;transition:color .25s ease,border-color .25s ease}
+.hero-link span{display:inline-block;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.hero-link:hover{color:var(--orange);border-color:var(--orange)}
+.hero-link:hover span{transform:translate(5px,-4px)}
+.food-card{transition:transform .35s cubic-bezier(.22,1,.36,1),filter .35s ease}
+.food-card:hover{transform:translateY(-4px)}
+.food-image-wrap{overflow:hidden}
+.food-image{transition:transform .5s cubic-bezier(.22,1,.36,1),filter .5s ease}
+.food-card:hover .food-image{transform:scale(1.05);filter:saturate(1.06)}
+.save-button{transition:transform .25s cubic-bezier(.22,1,.36,1),background-color .25s ease,color .25s ease,box-shadow .25s ease}
+.save-button:hover{transform:scale(1.1)}
+.save-button:active{transform:scale(.88)}
+.save-button.saved{box-shadow:0 5px 14px #315b3c35}
+.check-filter{border-radius:20px;padding:7px 10px;margin:-7px -10px;transition:background-color .25s ease,color .25s ease}
+.check-filter input{cursor:pointer;transition:accent-color .25s ease,transform .2s ease}
+.check-filter:hover{background:#e9eddd;color:var(--green)}
+.check-filter:has(input:checked){background:#e4ebd2;color:var(--green)}
+.check-filter input:checked{accent-color:var(--orange);transform:scale(1.08)}
+.primary-button,.text-button,.clear-button,.favorites-nav{transition:transform .25s ease,background-color .25s ease,color .25s ease,border-color .25s ease}
+.primary-button:hover{transform:translateY(-2px);background:var(--orange)}
+.text-button:hover,.clear-button:hover{color:var(--orange)}
+@media(max-width:768px){
+ .hero-art{perspective:850px}
+ .hero-art:hover .hero-photo-tomato{transform:translate3d(-5px,-8px,38px) rotate(-7deg)}
+ .hero-art:hover .hero-photo-spice{transform:translate3d(6px,-8px,42px) rotate(7deg)}
+ .hero-art:hover .hero-photo-avocado{transform:translate3d(-6px,7px,36px) rotate(-6deg)}
+ .hero-art:hover .hero-photo-small{transform:translate3d(0,5px,24px) scale(1.015)}
+ .hero-art:hover .hero-note{transform:translate3d(5px,5px,25px) rotate(12deg)}
+ .hero-art:hover .hero-stamp{transform:translate3d(-4px,-4px,22px) rotate(-15deg)}
+}
+@media(max-width:600px){
+ .hero-photo-tomato{width:25%;height:25%;left:0;top:1%}
+ .hero-photo-spice{width:23%;height:23%;right:0;top:1%}
+ .hero-photo-avocado{width:25%;height:25%;left:0;bottom:0}
+ .hero-photo-small{left:32%;width:30%;height:31%}
+ .hero-art:hover .hero-photo-tomato{transform:translate3d(-3px,-5px,28px) rotate(-6deg)}
+ .hero-art:hover .hero-photo-spice{transform:translate3d(4px,-5px,30px) rotate(6deg)}
+ .hero-art:hover .hero-photo-avocado{transform:translate3d(-4px,5px,26px) rotate(-5deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-note,.hero-stamp{animation:none}
+ .hero-art:hover .hero-photo-main,.hero-art:hover .hero-photo-tomato,.hero-art:hover .hero-photo-spice,.hero-art:hover .hero-photo-avocado,.hero-art:hover .hero-photo-small,.hero-art:hover .hero-note,.hero-art:hover .hero-stamp{transform:none}
+}
