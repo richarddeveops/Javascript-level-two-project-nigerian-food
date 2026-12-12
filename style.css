@@ -83,7 +83,23 @@
 /* Dual-theme palette and switch. Theme control is CSS-only and page-local. */
 :root{--surface:#fffefa;--surface-soft:#f6f4ec;--surface-card:#fff;--text-main:#20251f;--text-muted:#777b70;--edge:#e5e3d9}
 body{background:var(--surface);color:var(--text-main);transition:background-color .3s ease,color .3s ease}
-body:has(#theme-toggle:checked){color-scheme:dark;--surface:#151b17;--surface-soft:#202920;--surface-card:#1b241d;--text-main:#f2f0e7;--text-muted:#b2b8aa;--edge:#354137}
+body:has(#theme-toggle:checked){
+ color-scheme:dark;
+ --surface:#151b17;
+ --surface-soft:#202920;
+ --surface-card:#1b241d;
+ --text-main:#f2f0e7;
+ --text-muted:#b2b8aa;
+ --edge:#354137;
+ /* Bridge the new theme palette to the original site's variables. */
+ --paper:#151b17;
+ --cream:#202920;
+ --ink:#f2f0e7;
+ --muted:#b2b8aa;
+ --line:#354137;
+ --lime:#35482d;
+ --orange:#f09a67;
+}
 .site-header{background:color-mix(in srgb,var(--surface) 92%,transparent);border-color:var(--edge)}
 .header-nav>a{color:var(--text-muted);transition:color .25s ease,transform .25s ease}.header-nav>a:hover{color:var(--orange);transform:translateY(-2px)}
 .theme-switch{display:flex;cursor:pointer}.theme-switch input{position:absolute;opacity:0;width:1px;height:1px}.theme-switch-track{width:56px;height:29px;border-radius:30px;background:#e8e5d9;display:flex;align-items:center;justify-content:space-around;position:relative;color:#56604c}.theme-switch-track:after{content:"";position:absolute;left:3px;top:3px;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 2px 7px #0002;transition:transform .35s cubic-bezier(.22,1,.36,1)}.theme-switch input:checked+.theme-switch-track{background:#39483a;color:#e4efce}.theme-switch input:checked+.theme-switch-track:after{transform:translateX(27px);background:#d9e7a4}.theme-switch input:focus-visible+.theme-switch-track{outline:2px solid var(--orange);outline-offset:3px}
@@ -154,4 +170,55 @@ body:has(#theme-toggle:checked) .home-intro h2 em,body:has(#theme-toggle:checked
  .header-nav>a{display:inline-flex}
  .header-nav{flex-wrap:wrap}
  .header-nav .nav-cta{white-space:nowrap}
+}
+
+
+/* Theme contrast fixes for components that use the original palette. */
+body:has(#theme-toggle:checked) .site-header{background:color-mix(in srgb,#151b17 94%,transparent);border-color:#354137}
+body:has(#theme-toggle:checked) .home-intro,
+body:has(#theme-toggle:checked) .feature-grid,
+body:has(#theme-toggle:checked) .story-feature,
+body:has(#theme-toggle:checked) .about-layout,
+body:has(#theme-toggle:checked) .about-values,
+body:has(#theme-toggle:checked) .explore-section{color:var(--ink)}
+body:has(#theme-toggle:checked) .feature-card{color:#f7f5ed}
+body:has(#theme-toggle:checked) .feature-card p,
+body:has(#theme-toggle:checked) .feature-card span{color:inherit}
+body:has(#theme-toggle:checked) .hero-link,
+body:has(#theme-toggle:checked) .feature-action{color:#c4dc9a;border-color:#9fbd80}
+body:has(#theme-toggle:checked) .section-heading h2 em,
+body:has(#theme-toggle:checked) .home-intro h2 em,
+body:has(#theme-toggle:checked) .story-copy h2 em,
+body:has(#theme-toggle:checked) .about-details h2 em,
+body:has(#theme-toggle:checked) .page-intro h1 em,
+body:has(#theme-toggle:checked) .editorial-hero h1 em,
+body:has(#theme-toggle:checked) .closing-banner h2 em{color:#c4dc9a}
+body:has(#theme-toggle:checked) .filter-controls select,
+body:has(#theme-toggle:checked) .search-wrap input{background:#1b241d;color:#f2f0e7;border-color:#354137}
+body:has(#theme-toggle:checked) .food-title-row h3,
+body:has(#theme-toggle:checked) .about-values h3,
+body:has(#theme-toggle:checked) .story-copy h2{color:#f2f0e7}
+body:has(#theme-toggle:checked) .modal-body h2,
+body:has(#theme-toggle:checked) .modal-body h3{color:#f2f0e7}
+body:has(#theme-toggle:checked) .nav-cta,
+body:has(#theme-toggle:checked) .brand-mark,
+body:has(#theme-toggle:checked) .primary-button,
+body:has(#theme-toggle:checked) .modal-save.saved{background:#315b3c;color:#fff}
+body:has(#theme-toggle:checked) .status-state p,
+body:has(#theme-toggle:checked) .food-description,
+body:has(#theme-toggle:checked) .food-meta{color:#b2b8aa}
+body:has(#theme-toggle:checked) .clear-button,
+body:has(#theme-toggle:checked) .text-button{color:#c4dc9a}
+body:has(#theme-toggle:checked) .feature-card{border-color:#354137}
+body:has(#theme-toggle:checked) .about-statement{background:#263d2c}
+body:has(#theme-toggle:checked) .about-mark{background:#d9e7a4;color:#263d2c}
+
+/* Make the exploded composition readable and separated on touch screens too. */
+@media (hover:none){
+ .hero-art .hero-photo-tomato{transform:translate3d(-25px,-22px,75px) rotate(-12deg)}
+ .hero-art .hero-photo-spice{transform:translate3d(25px,-22px,86px) rotate(12deg)}
+ .hero-art .hero-photo-avocado{transform:translate3d(-24px,21px,72px) rotate(-11deg)}
+ .hero-art .hero-photo-small{transform:translate3d(0,15px,48px) rotate(5deg)}
+ .hero-art .hero-note{transform:translate3d(15px,10px,92px) rotate(10deg)}
+ .hero-art .hero-stamp{transform:translate3d(-8px,-8px,100px) rotate(-14deg)}
 }
