@@ -683,3 +683,59 @@ body:has(#theme-toggle:checked) .hero-photo-avocado{
   .explore-showcase:hover .showcase-pounded,
   .explore-showcase:hover .showcase-akara{transform:none}
 }
+
+
+/* SOFTER LIGHT THEME — warm, lower-glare surfaces */
+:root{
+  --paper:#efeee7;
+  --cream:#e7e6dc;
+  --line:#dcdacf;
+  --surface:#efeee7;
+  --surface-soft:#e7e6dc;
+  --surface-card:#f5f4ed;
+  --text-main:#20251f;
+  --text-muted:#777b70;
+  --edge:#dcdacf;
+}
+body:not(:has(#theme-toggle:checked)){
+  --paper:#efeee7;
+  --cream:#e7e6dc;
+  --line:#dcdacf;
+  --surface:#efeee7;
+  --surface-soft:#e7e6dc;
+  --surface-card:#f5f4ed;
+  --text-main:#20251f;
+  --text-muted:#777b70;
+  --edge:#dcdacf;
+  background:var(--surface);
+  color:var(--text-main);
+}
+body:not(:has(#theme-toggle:checked)) .site-header{
+  background:rgba(239,238,231,.94);
+  border-color:var(--edge);
+}
+body:not(:has(#theme-toggle:checked)) .hero,
+body:not(:has(#theme-toggle:checked)) .filter-panel,
+body:not(:has(#theme-toggle:checked)) .page-intro,
+body:not(:has(#theme-toggle:checked)) .editorial-hero,
+body:not(:has(#theme-toggle:checked)) .story-quote{
+  background:var(--surface-soft);
+}
+body:not(:has(#theme-toggle:checked)) .search-wrap,
+body:not(:has(#theme-toggle:checked)) .modal-panel,
+body:not(:has(#theme-toggle:checked)) .feature-card{
+  background:var(--surface-card);
+}
+body:not(:has(#theme-toggle:checked)) .food-category,
+body:not(:has(#theme-toggle:checked)) .save-button,
+body:not(:has(#theme-toggle:checked)) .modal-close{
+  background:rgba(245,244,237,.95);
+}
+body:not(:has(#theme-toggle:checked)) .showcase-dish{
+  border-color:rgba(245,244,237,.9);
+}
+body:not(:has(#theme-toggle:checked)) .search-wrap,
+body:not(:has(#theme-toggle:checked)) .favorites-nav,
+body:not(:has(#theme-toggle:checked)) .feature-card{
+  border-color:var(--edge);
+}
