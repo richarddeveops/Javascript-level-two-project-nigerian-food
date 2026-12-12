@@ -1,5 +1,6 @@
 const apiUrl = "https://mongotest2026.vercel.app/api/foods";
 let allFoods = [];
+let currentFilterFoods = [];
 let displayedFoods = [];
 let favoriteFoods = [];
 let showingFavorites = false;
@@ -105,7 +106,7 @@ function fillFilterOptions() {
 }
 
 function searchFoods() {
-    applyLocalFilters(displayedFoods.length ? displayedFoods : allFoods);
+    applyLocalFilters(currentFilterFoods);
 }
 
 async function filterFoods() {
@@ -128,7 +129,8 @@ async function filterFoods() {
             let ids = results[i].map(function (food) { return String(food.id); });
             matchingFoods = matchingFoods.filter(function (food) { return ids.indexOf(String(food.id)) !== -1; });
         }
-        applyLocalFilters(matchingFoods);
+        currentFilterFoods = matchingFoods;
+        applyLocalFilters(currentFilterFoods);
     } catch (error) {
         if (requestNumber === activeRequest) {
             showErrorMessage("A filter request failed. Clear filters or retry the food collection.");
@@ -167,8 +169,8 @@ function applyLocalFilters(sourceFoods) {
 }
 
 function displayFoodsFrom(foods) {
-    displayedFoods = foods.slice();
-    applyLocalFilters(displayedFoods);
+    currentFilterFoods = foods.slice();
+    applyLocalFilters(currentFilterFoods);
 }
 
 function displayFoods() {
@@ -263,7 +265,7 @@ function toggleFavorite(foodId) {
         favoriteFoods.splice(foodIndex, 1);
     }
     if (saveFavorites()) {
-        if (showingFavorites) filterFoods();
+        if (showingFavorites) applyLocalFilters(currentFilterFoods);
         else displayFoods();
         if (selectedFood && String(selectedFood.id) === String(foodId)) showFoodDetailsById(foodId);
     }
@@ -277,14 +279,18 @@ function toggleFavoritesView() {
     document.getElementById("regionFilter").value = "";
     document.getElementById("vegetarianFilter").checked = false;
     document.getElementById("spicyFilter").checked = false;
-    applyLocalFilters(allFoods);
+    currentFilterFoods = allFoods.slice();
+    applyLocalFilters(currentFilterFoods);
     document.getElementById("foodGrid").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function clearFavorites() {
     if (confirm("Remove all saved dishes?")) {
         favoriteFoods = [];
-        if (saveFavorites()) applyLocalFilters(allFoods);
+        if (saveFavorites()) {
+            currentFilterFoods = allFoods.slice();
+            applyLocalFilters(currentFilterFoods);
+        }
     }
 }
 
