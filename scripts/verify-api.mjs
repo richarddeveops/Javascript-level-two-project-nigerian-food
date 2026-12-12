@@ -45,6 +45,22 @@ async function main() {
     } else {
         console.log("PASS: all 30 detail endpoints responded with matching IDs.");
     }
+
+    const filterChecks = [
+        { label: "category", path: "/category/" + encodeURIComponent(collection[0].category) },
+        { label: "region", path: "/region/" + encodeURIComponent(collection[0].region) },
+        { label: "vegetarian", path: "/filter/vegetarian" },
+        { label: "spicy", path: "/filter/spicy" }
+    ];
+    for (const filter of filterChecks) {
+        try {
+            const filtered = getFoods(await requestJson(API + filter.path));
+            console.log("PASS filter route:", filter.label, "records:", filtered.length);
+        } catch (error) {
+            console.error("FAIL filter route:", filter.label, error.message);
+            process.exitCode = 1;
+        }
+    }
 }
 
 main().catch(function (error) {
