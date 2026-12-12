@@ -343,7 +343,6 @@ function showFoodDetailsById(foodId) {
 
     selectedFood = food;
     let detailFood = food;
-    selectedFood = detailFood;
     let ingredients = detailFood.ingredients;
     let ingredientHtml = "";
 
