@@ -19,7 +19,24 @@
 </div>
 </header>
 <main id="home">
-<section class="page-intro"><p class="eyebrow">THE CHOPLIFE DIRECTORY</p><h1>Find something<br><em>delicious.</em></h1><p>Thirty Nigerian favourites. Their ingredients, origins and stories — all in one place.</p><a class="hero-link" href="#explore">Browse the dishes <span class="button-icon">↘</span></a></section>
+<section class="page-intro explore-hero">
+<div class="explore-hero-copy">
+<p class="eyebrow">THE CHOPLIFE DIRECTORY</p>
+<h1>Find something<br><em>delicious.</em></h1>
+<p>Thirty Nigerian favourites. Their ingredients, origins and stories — all in one place.</p>
+<a class="hero-link" href="#explore">Browse the dishes <span class="button-icon">↘</span></a>
+</div>
+<div class="explore-showcase" aria-label="Floating showcase of Nigerian dishes">
+<div class="showcase-halo"></div>
+<div class="showcase-dish showcase-jollof"><img src="assets/images/jollof%20rice.jpeg" alt="A plate of Nigerian jollof rice"></div>
+<div class="showcase-dish showcase-suya"><img src="assets/images/suya.jpeg" alt="Nigerian suya skewers"></div>
+<div class="showcase-dish showcase-pounded"><img src="assets/images/pounded-yam.jpeg" alt="Pounded yam served with soup"></div>
+<div class="showcase-dish showcase-akara"><img src="assets/images/akara.jpeg" alt="Fresh Nigerian akara"></div>
+<div class="showcase-badge showcase-count"><span>30</span><small>Nigerian dishes</small></div>
+<div class="showcase-badge showcase-course"><span class="badge-dot"></span>Main course</div>
+<div class="showcase-badge showcase-spicy"><span class="badge-flame">✳</span>Spicy favourites</div>
+</div>
+</section>
 <section class="explore-section" id="explore">
 <div class="section-heading">
 <div><p class="eyebrow">THE FOOD DIRECTORY</p><h2 id="sectionTitle">Find your next <em>favourite.</em></h2></div>
@@ -40,7 +57,7 @@
 <div id="errorState" class="status-state" style="display:none"><div class="status-icon">!</div><h3>We couldn't reach the kitchen.</h3><p id="errorMessage">Please check your connection and try again.</p><button class="primary-button" onclick="getFoods()">Try again</button></div>
 <div id="emptyState" class="status-state" style="display:none"><div class="status-icon">⌕</div><h3>No dishes found</h3><p>Try changing your search or clearing some filters.</p><button class="text-button" onclick="clearFilters()">Clear filters</button></div>
 <div id="foodGrid" class="food-grid"></div>
-<div class="load-more-wrap" id="loadMoreWrap" style="display:none"><button class="text-button" onclick="showAllFoods()">Show all dishes ↓</button></div>
+<div class="load-more-wrap" id="loadMoreWrap" style="display:none"><button class="text-button" onclick="showAllFoods()">Show all dishes <span class="button-icon">↓</span></button></div>
 </section>
 <section class="closing-banner"><div><p class="eyebrow">A LITTLE MORE THAN A MEAL</p><h2>Every dish has<br>a <em>story to tell.</em></h2></div><p>Keep exploring the flavours, traditions and ingredients that bring our tables together.</p><a href="index.html">BACK HOME <span>↑</span></a></section>
 </main>
