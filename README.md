@@ -8,13 +8,20 @@ ChopLife is a responsive, single-page Nigerian food discovery app built with HTM
 
 ## Screenshots
 
-Add screenshots after deployment:
+### Homepage and hero
+![ChopLife homepage](./screenshots/homepage.png)
 
-- **Homepage and hero:** `[ADD SCREENSHOT: screenshots/homepage.png]`
-- **Food directory and filters:** `[ADD SCREENSHOT: screenshots/directory.png]`
-- **Dish details modal:** `[ADD SCREENSHOT: screenshots/dish-details.png]`
-- **Saved dishes view:** `[ADD SCREENSHOT: screenshots/favourites.png]`
-- **Mobile layout:** `[ADD SCREENSHOT: screenshots/mobile.png]`
+### Food directory and filters
+![Food directory and filters](./screenshots/directory.png)
+
+### Dish details
+![Dish details modal](./screenshots/dish-modal.png)
+
+### Saved dishes
+![Saved favourites](./screenshots/favourites.png)
+
+### Mobile layout
+![ChopLife mobile layout](./screenshots/for-mobile.png)
 
 ## Features
 
@@ -67,7 +74,8 @@ A local server is recommended when testing API requests.
 - `style.css` — responsive design, themes and visual effects.
 - `script.js` — API requests, filtering, details, accessibility and favourites.
 - `assets/images/` — curated food photography.
+- `screenshots/` — project screenshots used in this README.
 
 ## Verification status
 
-Automated source checks and live API/browser checks should be recorded here after running the final verification checklist. Do not mark the live API, all 30 detail records, deployment or browser console as passed until each has been tested.
+The automated API verification and JavaScript syntax checks have passed in the development workflow. Browser-level interaction checks at mobile and desktop sizes, deployment verification and the final browser-console review still need to be completed before submission.
