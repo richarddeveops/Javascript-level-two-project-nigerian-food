@@ -781,3 +781,160 @@ html{scroll-padding-top:100px}
     height:clamp(210px,58vw,270px);
   }
 }
+
+
+/* FINAL FOOD CARD SURFACING — consistent inset spacing in both themes. */
+#foodGrid > .food-card{
+  box-sizing:border-box;
+  min-width:0;
+  padding:1rem;
+  border:1px solid rgba(0,0,0,.08);
+  border-radius:16px;
+  background:#fff;
+}
+#foodGrid .food-image-wrap{
+  border-radius:12px;
+  overflow:hidden;
+}
+#foodGrid .food-card .food-info{
+  box-sizing:border-box;
+  padding:1rem .5rem .5rem;
+}
+#foodGrid .food-card .food-title-row{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:.75rem;
+}
+#foodGrid .food-card .food-title-row h3{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+#foodGrid .food-card .food-price{
+  flex:0 0 auto;
+  white-space:nowrap;
+}
+body:has(#theme-toggle:checked) #foodGrid > .food-card{
+  background:var(--surface-card,#1d2a40);
+  border-color:rgba(255,255,255,.09);
+}
+body:has(#theme-toggle:checked) #foodGrid .food-card .food-title-row h3{
+  color:var(--text-main,#f2f0e7);
+}
+
+/* MOBILE HERO COLLAGE — keep every plate and floating label inside the artwork. */
+@media(max-width:768px){
+  .home-hero .hero-art{
+    width:100%;
+    max-width:390px;
+    height:clamp(280px,78vw,330px);
+    margin:42px auto 0;
+    overflow:visible;
+  }
+  .home-hero .hero-art .hero-photo-main{
+    width:70%;
+    height:78%;
+    top:10%;
+    right:15%;
+  }
+  .home-hero .hero-art .hero-photo-tomato{
+    width:clamp(70px,23vw,94px);
+    height:auto;
+    aspect-ratio:1;
+    left:1%;
+    top:4%;
+    transform:translate3d(0,0,28px) rotate(-7deg);
+  }
+  .home-hero .hero-art .hero-photo-spice{
+    width:clamp(70px,23vw,94px);
+    height:auto;
+    aspect-ratio:1;
+    right:1%;
+    top:5%;
+    transform:translate3d(0,0,34px) rotate(7deg);
+  }
+  .home-hero .hero-art .hero-photo-avocado{
+    width:clamp(70px,23vw,94px);
+    height:auto;
+    aspect-ratio:1;
+    left:2%;
+    bottom:3%;
+    transform:translate3d(0,0,32px) rotate(-6deg);
+  }
+  .home-hero .hero-art .hero-photo-small{
+    width:30%;
+    height:30%;
+    left:35%;
+    bottom:3%;
+    transform:translate3d(0,0,24px) rotate(5deg);
+  }
+  .home-hero .hero-art .hero-note{
+    width:clamp(72px,22vw,86px);
+    height:auto;
+    aspect-ratio:1;
+    right:1%;
+    bottom:12%;
+    transform:translate3d(0,0,25px) rotate(9deg);
+  }
+  .home-hero .hero-art .hero-stamp{
+    left:10%;
+    top:1%;
+    transform:translate3d(0,0,22px) rotate(-12deg);
+  }
+  .home-hero .hero-art .collage-caption{
+    right:6%;
+    bottom:0;
+    max-width:48%;
+    text-align:right;
+  }
+  .home-hero .hero-art:hover .hero-photo-main{
+    transform:translate3d(0,0,4px) scale(1.015);
+  }
+  .home-hero .hero-art:hover .hero-photo-tomato{
+    transform:translate3d(-5px,-5px,38px) rotate(-9deg);
+  }
+  .home-hero .hero-art:hover .hero-photo-spice{
+    transform:translate3d(5px,-5px,42px) rotate(9deg);
+  }
+  .home-hero .hero-art:hover .hero-photo-avocado{
+    transform:translate3d(-5px,5px,36px) rotate(-8deg);
+  }
+  .home-hero .hero-art:hover .hero-photo-small{
+    transform:translate3d(0,4px,28px) rotate(7deg);
+  }
+  .home-hero .hero-art:hover .hero-note{
+    transform:translate3d(4px,4px,32px) rotate(12deg);
+  }
+  .home-hero .hero-art:hover .hero-stamp{
+    transform:translate3d(-3px,-3px,26px) rotate(-15deg);
+  }
+}
+@media(max-width:380px){
+  .home-hero .hero-art{
+    height:280px;
+    margin-top:34px;
+  }
+  .home-hero .hero-art .hero-note{
+    right:0;
+    bottom:10%;
+  }
+  .home-hero .hero-art .hero-stamp{
+    left:8%;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .home-hero .hero-art .hero-photo,
+  .home-hero .hero-art .hero-note,
+  .home-hero .hero-art .hero-stamp{
+    transition:none!important;
+  }
+  .home-hero .hero-art:hover .hero-photo-main,
+  .home-hero .hero-art:hover .hero-photo-tomato,
+  .home-hero .hero-art:hover .hero-photo-spice,
+  .home-hero .hero-art:hover .hero-photo-avocado,
+  .home-hero .hero-art:hover .hero-photo-small,
+  .home-hero .hero-art:hover .hero-note,
+  .home-hero .hero-art:hover .hero-stamp{
+    transform:none!important;
+  }
+}
