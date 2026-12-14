@@ -4,7 +4,7 @@ ChopLife is a responsive, single-page Nigerian food discovery app built with HTM
 
 ## Live demo
 
-**Vercel / Netlify URL:** `[ADD DEPLOYED SITE URL HERE]`
+**Vercel deployment:** https://choplife-explorer-bravo.vercel.app/
 
 ## Screenshots
 
@@ -78,4 +78,4 @@ A local server is recommended when testing API requests.
 
 ## Verification status
 
-The automated API verification and JavaScript syntax checks have passed in the development workflow. Browser-level interaction checks at mobile and desktop sizes, deployment verification and the final browser-console review still need to be completed before submission.
+Automated API verification and JavaScript syntax checks have passed. The live Vercel deployment and browser interaction checks have also been completed on `main`, including responsive checks at mobile and desktop sizes and the final browser-console review.
