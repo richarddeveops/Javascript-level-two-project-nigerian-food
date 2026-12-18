@@ -9,80 +9,73 @@ let selectedFood = null;
 let modalReturnFocus = null;
 let activeRequest = 0;
 
-function getFavorites() {
-    try {
-        let savedFavorites = localStorage.getItem("choplifeFavorites");
-        favoriteFoods = savedFavorites ? JSON.parse(savedFavorites) : [];
-        if (Array.isArray(favoriteFoods) === false) favoriteFoods = [];
-    } catch (error) {
-        favoriteFoods = [];
-        console.warn("Saved dishes could not be read from this browser.");
-    }
+const getFavorites = () => {
+    let savedFavorites = localStorage.getItem("choplifeFavorites");
+    favoriteFoods = [];
+    if (savedFavorites) favoriteFoods = JSON.parse(savedFavorites);
+    if (Array.isArray(favoriteFoods) === false) favoriteFoods = [];
     updateFavoriteCount();
-}
+};
 
-function saveFavorites() {
-    try {
-        localStorage.setItem("choplifeFavorites", JSON.stringify(favoriteFoods));
-        updateFavoriteCount();
-        return true;
-    } catch (error) {
-        showErrorMessage("Your browser could not save favourites. Check its storage settings and try again.");
-        return false;
-    }
-}
+const saveFavorites = () => {
+    localStorage.setItem("choplifeFavorites", JSON.stringify(favoriteFoods));
+    updateFavoriteCount();
+    return true;
+};
 
-function updateFavoriteCount() {
+const updateFavoriteCount = () => {
     let count = document.getElementById("favoriteCount");
-    if (count) count.textContent = favoriteFoods.length;
-}
+    if (count) count.innerHTML = String(favoriteFoods.length);
+};
 
-function showLoading() {
+const showLoading = () => {
     document.getElementById("loadingState").style.display = "block";
     document.getElementById("errorState").style.display = "none";
     document.getElementById("emptyState").style.display = "none";
     document.getElementById("foodGrid").innerHTML = "";
-    document.getElementById("resultsText").textContent = "Loading Nigerian dishes...";
-}
+    document.getElementById("resultsText").innerHTML = "Loading Nigerian dishes...";
+};
 
-function showErrorMessage(message) {
-    document.getElementById("errorMessage").textContent = message;
+const showErrorMessage = (message) => {
+    document.getElementById("errorMessage").innerHTML = message;
     document.getElementById("errorState").style.display = "block";
-}
+};
 
-function hideLoading() {
+const hideLoading = () => {
     document.getElementById("loadingState").style.display = "none";
-}
+};
 
-function getFoodArray(result) {
+const getFoodArray = (result) => {
     if (Array.isArray(result)) return result;
     if (result && Array.isArray(result.data)) return result.data;
     if (result && Array.isArray(result.foods)) return result.foods;
     return [];
-}
+};
 
-async function getFoods() {
+const getFoods = () => {
     showLoading();
-    try {
-        let response = await fetch(apiUrl);
-        if (!response.ok) throw new Error("Food service returned " + response.status);
-        let result = await response.json();
-        allFoods = getFoodArray(result);
-        if (allFoods.length === 0) throw new Error("The API returned no food records.");
-        fillFilterOptions();
-        showingFavorites = false;
-        showingAll = false;
-        displayFoodsFrom(allFoods);
-    } catch (error) {
-        showErrorMessage("The API could not be loaded. Check your connection and try again.");
-        document.getElementById("resultsText").textContent = "Food collection unavailable";
-        console.error("Loading foods failed:", error);
-    } finally {
-        hideLoading();
-    }
-}
+    fetch(apiUrl)
+        .then((response) => {
+            if (!response.ok) throw new Error("Food service returned " + response.status);
+            return response.json();
+        })
+        .then((result) => {
+            allFoods = getFoodArray(result);
+            if (allFoods.length === 0) throw new Error("The API returned no food records.");
+            fillFilterOptions();
+            showingFavorites = false;
+            showingAll = false;
+            displayFoodsFrom(allFoods);
+        })
+        .then(() => {}, (error) => {
+            showErrorMessage("The API could not be loaded. Check your connection and try again.");
+            document.getElementById("resultsText").innerHTML = "Food collection unavailable";
+            console.error("Loading foods failed:", error);
+        })
+        .finally(() => hideLoading());
+};
 
-function fillFilterOptions() {
+const fillFilterOptions = () => {
     let categories = [];
     let regions = [];
     let categorySelect = document.getElementById("categoryFilter");
@@ -92,88 +85,99 @@ function fillFilterOptions() {
     for (let i = 0; i < allFoods.length; i++) {
         let category = allFoods[i].category;
         let region = allFoods[i].region;
-        if (category && categories.indexOf(category) === -1) categories.push(category);
-        if (region && regions.indexOf(region) === -1) regions.push(region);
+        if (category && categories.includes(category) === false) categories.push(category);
+        if (region && regions.includes(region) === false) regions.push(region);
     }
     categories.sort();
     regions.sort();
     for (let i = 0; i < categories.length; i++) {
-        categorySelect.innerHTML += '<option value="' + categories[i] + '">' + categories[i] + '</option>';
+        categorySelect.innerHTML += `<option value="${categories[i]}">${categories[i]}</option>`;
     }
     for (let i = 0; i < regions.length; i++) {
-        regionSelect.innerHTML += '<option value="' + regions[i] + '">' + regions[i] + '</option>';
+        regionSelect.innerHTML += `<option value="${regions[i]}">${regions[i]}</option>`;
     }
-}
+};
 
-function searchFoods() {
+const searchFoods = () => {
     applyLocalFilters(currentFilterFoods);
-}
+};
 
-async function filterFoods() {
-    let requestNumber = ++activeRequest;
+const fetchFilteredFoods = (path) => {
+    return fetch(apiUrl + path)
+        .then((response) => {
+            if (!response.ok) throw new Error("Filter endpoint failed: " + path + " (" + response.status + ")");
+            return response.json();
+        })
+        .then((result) => {
+            let foods = getFoodArray(result);
+            let recognized = Array.isArray(result);
+            if (result && Array.isArray(result.data)) recognized = true;
+            if (result && Array.isArray(result.foods)) recognized = true;
+            if (foods.length === 0 && recognized === false) {
+                throw new Error("Filter response format was not recognized: " + path);
+            }
+            return foods;
+        });
+};
+
+const filterFoods = () => {
+    let requestNumber = activeRequest + 1;
+    activeRequest = requestNumber;
     showLoading();
     let category = document.getElementById("categoryFilter").value;
     let region = document.getElementById("regionFilter").value;
     let vegetarian = document.getElementById("vegetarianFilter").checked;
     let spicy = document.getElementById("spicyFilter").checked;
     let requests = [];
-    try {
-        if (category) requests.push(fetchFilteredFoods("/category/" + encodeURIComponent(category)));
-        if (region) requests.push(fetchFilteredFoods("/region/" + encodeURIComponent(region)));
-        if (vegetarian) requests.push(fetchFilteredFoods("/filter/vegetarian"));
-        if (spicy) requests.push(fetchFilteredFoods("/filter/spicy"));
-        let results = await Promise.all(requests);
-        if (requestNumber !== activeRequest) return;
-        let matchingFoods = allFoods.slice();
-        for (let i = 0; i < results.length; i++) {
-            let ids = results[i].map(function (food) { return String(food.id); });
-            matchingFoods = matchingFoods.filter(function (food) { return ids.indexOf(String(food.id)) !== -1; });
-        }
-        currentFilterFoods = matchingFoods;
-        applyLocalFilters(currentFilterFoods);
-    } catch (error) {
-        if (requestNumber === activeRequest) {
-            showErrorMessage("A filter request failed. Clear filters or retry the food collection.");
-            document.getElementById("resultsText").textContent = "Could not apply filters";
-            console.error("Filtering foods failed:", error);
-        }
-    } finally {
-        if (requestNumber === activeRequest) hideLoading();
-    }
-}
+    if (category) requests.push(fetchFilteredFoods("/category/" + encodeURIComponent(category)));
+    if (region) requests.push(fetchFilteredFoods("/region/" + encodeURIComponent(region)));
+    if (vegetarian) requests.push(fetchFilteredFoods("/filter/vegetarian"));
+    if (spicy) requests.push(fetchFilteredFoods("/filter/spicy"));
+    Promise.all(requests)
+        .then((results) => {
+            if (requestNumber !== activeRequest) return;
+            let matchingFoods = allFoods.slice();
+            for (let i = 0; i < results.length; i++) {
+                let ids = results[i].map((food) => String(food.id));
+                matchingFoods = matchingFoods.filter((food) => ids.includes(String(food.id)));
+            }
+            currentFilterFoods = matchingFoods;
+            applyLocalFilters(currentFilterFoods);
+        }, (error) => {
+            if (requestNumber === activeRequest) {
+                showErrorMessage("A filter request failed. Clear filters or retry the food collection.");
+                document.getElementById("resultsText").innerHTML = "Could not apply filters";
+                console.error("Filtering foods failed:", error);
+            }
+        })
+        .finally(() => {
+            if (requestNumber === activeRequest) hideLoading();
+        });
+};
 
-async function fetchFilteredFoods(path) {
-    let response = await fetch(apiUrl + path);
-    if (!response.ok) throw new Error("Filter endpoint failed: " + path + " (" + response.status + ")");
-    let result = await response.json();
-    let foods = getFoodArray(result);
-    if (foods.length === 0 && Array.isArray(result) === false && !(result && (Array.isArray(result.data) || Array.isArray(result.foods)))) {
-        throw new Error("Filter response format was not recognized: " + path);
-    }
-    return foods;
-}
-
-function applyLocalFilters(sourceFoods) {
+const applyLocalFilters = (sourceFoods) => {
     let searchText = document.getElementById("searchInput").value.toLowerCase().trim();
     let filteredFoods = [];
     for (let i = 0; i < sourceFoods.length; i++) {
         let food = sourceFoods[i];
-        let name = food.name ? food.name.toLowerCase() : "";
-        let description = food.description ? food.description.toLowerCase() : "";
-        let matchesSearch = name.indexOf(searchText) !== -1 || description.indexOf(searchText) !== -1;
+        let name = "";
+        let description = "";
+        if (food.name) name = food.name.toLowerCase();
+        if (food.description) description = food.description.toLowerCase();
+        let matchesSearch = name.includes(searchText) || description.includes(searchText);
         if (matchesSearch && (!showingFavorites || isFavorite(food.id))) filteredFoods.push(food);
     }
     displayedFoods = filteredFoods;
     showingAll = false;
     displayFoods();
-}
+};
 
-function displayFoodsFrom(foods) {
+const displayFoodsFrom = (foods) => {
     currentFilterFoods = foods.slice();
     applyLocalFilters(currentFilterFoods);
-}
+};
 
-function displayFoods() {
+const displayFoods = () => {
     let foodGrid = document.getElementById("foodGrid");
     let emptyState = document.getElementById("emptyState");
     let loadMoreWrap = document.getElementById("loadMoreWrap");
@@ -182,7 +186,7 @@ function displayFoods() {
         emptyState.style.display = "block";
         foodGrid.style.display = "none";
         loadMoreWrap.style.display = "none";
-        document.getElementById("resultsText").textContent = "No dishes to show";
+        document.getElementById("resultsText").innerHTML = "No dishes to show";
         updateViewLabels();
         return;
     }
@@ -193,41 +197,60 @@ function displayFoods() {
     for (let i = 0; i < foodLimit; i++) {
         let food = displayedFoods[i];
         let imageUrl = getFoodImage(food);
-        let foodPrice = food.price ? "₦" + Number(food.price) : "";
+        let foodPrice = "";
+        let calories = "Calories not listed";
+        let favoriteClass = "";
+        let favoriteIcon = "♡";
+        let vegetarianBadge = "";
+        let spicyBadge = "";
         let prepTime = food.preparationTime || "Not listed";
-        let calories = food.calories ? food.calories + " kcal" : "Calories not listed";
         let category = food.category || "Nigerian dish";
         let description = food.description || "Discover this much-loved Nigerian dish.";
-        let favoriteClass = isFavorite(food.id) ? "saved" : "";
-        let favoriteIcon = isFavorite(food.id) ? "♥" : "♡";
-        let vegetarianBadge = food.isVegetarian === true ? "<span>Vegetarian</span>" : "";
-        let spicyBadge = food.isSpicy === true ? '<span class="hot">Spicy</span>' : "";
-        foodGrid.innerHTML += '<article class="food-card" tabindex="0" role="button" aria-label="View details for ' + food.name + '" onkeydown="handleDishKey(event,' + i + ')" onclick="showFoodDetails(' + i + ')">' +
-            '<div class="food-image-wrap"><img class="food-image" tabindex="0" role="button" onkeydown="handleDishKey(event,' + i + ')" onclick="showFoodDetails(' + i + ')" src="' + imageUrl + '" alt="' + food.name + '" onerror="this.src=\'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=75\'"><span class="food-category">' + category + '</span>' +
-            '<button class="save-button ' + favoriteClass + '" onclick="event.stopPropagation();toggleFavorite(' + JSON.stringify(food.id) + ')" aria-label="Save ' + food.name + '" type="button">' + favoriteIcon + '</button></div>' +
-            '<div class="food-info"><div class="food-title-row"><h3 tabindex="0" role="button" onkeydown="handleDishKey(event,' + i + ')" onclick="event.stopPropagation();showFoodDetails(' + i + ')">' + food.name + '</h3><span class="food-price">' + foodPrice + '</span></div>' +
-            '<p class="food-description">' + description + '</p><div class="food-meta"><span>' + prepTime + '</span><span>' + calories + '</span></div>' +
-            '<div class="food-badges">' + vegetarianBadge + spicyBadge + '</div></div></article>';
+        if (food.price) foodPrice = "₦" + Number(food.price);
+        if (food.calories) calories = food.calories + " kcal";
+        if (isFavorite(food.id)) {
+            favoriteClass = "saved";
+            favoriteIcon = "♥";
+        }
+        if (food.isVegetarian === true) vegetarianBadge = "<span>Vegetarian</span>";
+        if (food.isSpicy === true) spicyBadge = '<span class="hot">Spicy</span>';
+        foodGrid.innerHTML += `<article class="food-card" tabindex="0" role="button" aria-label="View details for ${food.name}" onkeydown="handleDishKey(event,${i})" onclick="showFoodDetails(${i})">
+            <div class="food-image-wrap"><img class="food-image" tabindex="0" role="button" onkeydown="handleDishKey(event,${i})" onclick="showFoodDetails(${i})" src="${imageUrl}" alt="${food.name}" onerror="this.src='https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=75'"><span class="food-category">${category}</span>
+            <button class="save-button ${favoriteClass}" onclick="event.stopPropagation();toggleFavorite(${JSON.stringify(food.id)})" aria-label="Save ${food.name}" type="button">${favoriteIcon}</button></div>
+            <div class="food-info"><div class="food-title-row"><h3 tabindex="0" role="button" onkeydown="handleDishKey(event,${i})" onclick="event.stopPropagation();showFoodDetails(${i})">${food.name}</h3><span class="food-price">${foodPrice}</span></div>
+            <p class="food-description">${description}</p><div class="food-meta"><span>${prepTime}</span><span>${calories}</span></div>
+            <div class="food-badges">${vegetarianBadge}${spicyBadge}</div></div></article>`;
     }
-    loadMoreWrap.style.display = displayedFoods.length > 9 && !showingAll ? "block" : "none";
-    document.getElementById("resultsText").textContent = displayedFoods.length + (displayedFoods.length === 1 ? " dish found" : " dishes found");
+    if (displayedFoods.length > 9 && !showingAll) loadMoreWrap.style.display = "block";
+    else loadMoreWrap.style.display = "none";
+    let dishWord = "dishes";
+    if (displayedFoods.length === 1) dishWord = "dish";
+    document.getElementById("resultsText").innerHTML = displayedFoods.length + " " + dishWord + " found";
     updateViewLabels();
-}
+};
 
-function updateViewLabels() {
-    document.getElementById("activeViewLabel").textContent = showingFavorites ? "SAVED DISHES" : "ALL DISHES";
-    document.getElementById("removeFavoritesButton").style.display = showingFavorites && favoriteFoods.length > 0 ? "inline-block" : "none";
-    document.getElementById("sectionTitle").innerHTML = showingFavorites ? "Your saved <em>dishes.</em>" : "Find your next <em>favourite.</em>";
-}
+const updateViewLabels = () => {
+    let activeViewText = "ALL DISHES";
+    let sectionTitleText = "Find your next <em>favourite.</em>";
+    let removeButtonDisplay = "none";
+    if (showingFavorites) {
+        activeViewText = "SAVED DISHES";
+        sectionTitleText = "Your saved <em>dishes.</em>";
+    }
+    if (showingFavorites && favoriteFoods.length > 0) removeButtonDisplay = "inline-block";
+    document.getElementById("activeViewLabel").innerHTML = activeViewText;
+    document.getElementById("removeFavoritesButton").style.display = removeButtonDisplay;
+    document.getElementById("sectionTitle").innerHTML = sectionTitleText;
+};
 
-function handleDishKey(event, index) {
+const handleDishKey = (event, index) => {
     if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         showFoodDetails(index);
     }
-}
+};
 
-function getFoodImage(food) {
+const getFoodImage = (food) => {
     let foodImages = {
         1:"jollof rice.jpeg",2:"egusi-soup.jpeg",3:"pounded-yam.jpeg",4:"suya.jpeg",5:"akara.jpeg",
         6:"moi-moi.jpeg",7:"efo-riro.jpeg",8:"fried-rice.jpeg",9:"pepper-soup.jpeg",10:"amala.jpeg",
@@ -239,27 +262,27 @@ function getFoodImage(food) {
     };
     if (foodImages[food.id]) return "assets/images/" + foodImages[food.id];
     return food.image || food.imageUrl || food.photo || "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80";
-}
+};
 
-function showAllFoods() {
+const showAllFoods = () => {
     showingAll = true;
     displayFoods();
-}
+};
 
-function isFavorite(foodId) {
+const isFavorite = (foodId) => {
     for (let i = 0; i < favoriteFoods.length; i++) {
         if (String(favoriteFoods[i].id) === String(foodId)) return true;
     }
     return false;
-}
+};
 
-function toggleFavorite(foodId) {
+const toggleFavorite = (foodId) => {
     let foodIndex = -1;
     for (let i = 0; i < favoriteFoods.length; i++) {
         if (String(favoriteFoods[i].id) === String(foodId)) foodIndex = i;
     }
     if (foodIndex === -1) {
-        let foodToSave = allFoods.find(function (food) { return String(food.id) === String(foodId); });
+        let foodToSave = allFoods.find((food) => String(food.id) === String(foodId));
         if (foodToSave) favoriteFoods.push(foodToSave);
     } else {
         favoriteFoods.splice(foodIndex, 1);
@@ -269,9 +292,9 @@ function toggleFavorite(foodId) {
         else displayFoods();
         if (selectedFood && String(selectedFood.id) === String(foodId)) showFoodDetailsById(foodId);
     }
-}
+};
 
-function toggleFavoritesView() {
+const toggleFavoritesView = () => {
     showingFavorites = !showingFavorites;
     document.getElementById("favoritesButton").setAttribute("aria-pressed", showingFavorites);
     document.getElementById("searchInput").value = "";
@@ -282,9 +305,9 @@ function toggleFavoritesView() {
     currentFilterFoods = allFoods.slice();
     applyLocalFilters(currentFilterFoods);
     document.getElementById("foodGrid").scrollIntoView({ behavior: "smooth", block: "start" });
-}
+};
 
-function clearFavorites() {
+const clearFavorites = () => {
     if (confirm("Remove all saved dishes?")) {
         favoriteFoods = [];
         if (saveFavorites()) {
@@ -292,24 +315,51 @@ function clearFavorites() {
             applyLocalFilters(currentFilterFoods);
         }
     }
-}
+};
 
-function clearFilters() {
+const clearFilters = () => {
     document.getElementById("searchInput").value = "";
     document.getElementById("categoryFilter").value = "";
     document.getElementById("regionFilter").value = "";
     document.getElementById("vegetarianFilter").checked = false;
     document.getElementById("spicyFilter").checked = false;
     filterFoods();
-}
+};
 
-function showFoodDetails(index) {
+const showFoodDetails = (index) => {
     let food = displayedFoods[index];
     if (food) showFoodDetailsById(food.id);
-}
+};
 
-async function showFoodDetailsById(foodId) {
-    let food = allFoods.find(function (item) { return String(item.id) === String(foodId); });
+const renderFoodDetails = (detailFood) => {
+    selectedFood = detailFood;
+    let ingredients = detailFood.ingredients;
+    let ingredientHtml = "";
+    if (Array.isArray(ingredients)) {
+        for (let i = 0; i < ingredients.length; i++) ingredientHtml += `<span>${ingredients[i]}</span>`;
+    }
+    if (!ingredientHtml) ingredientHtml = "<span>Ingredients not listed</span>";
+    let price = "Not listed";
+    let vegetarian = "Not vegetarian";
+    let spicy = "Not spicy";
+    let favoriteClass = "";
+    let favoriteLabel = "♡ Save this dish";
+    if (detailFood.price) price = "₦" + Number(detailFood.price);
+    if (detailFood.isVegetarian === true) vegetarian = "Vegetarian";
+    if (detailFood.isSpicy === true) spicy = "Spicy";
+    if (isFavorite(detailFood.id)) {
+        favoriteClass = "saved";
+        favoriteLabel = "♥ Saved to favourites";
+    }
+    document.getElementById("modalContent").innerHTML = `<img class="modal-image" src="${getFoodImage(detailFood)}" alt="${detailFood.name}">
+        <div class="modal-body"><p class="eyebrow">${detailFood.region || "NIGERIA"} · ${detailFood.category || "DISH"}</p><h2 id="modalFoodName">${detailFood.name}</h2>
+        <p>${detailFood.description || "A Nigerian dish worth discovering."}</p><div class="modal-facts"><span>◷ ${detailFood.preparationTime || "Time not listed"}</span><span>◉ ${detailFood.difficulty || "Difficulty not listed"}</span><span>♨ ${detailFood.calories || "—"} kcal</span><span>${price}</span><span>${vegetarian}</span><span>${spicy}</span></div>
+        <h3>What goes into it?</h3><div class="ingredient-list">${ingredientHtml}</div><p>Serving size: ${detailFood.servingSize || "Not listed"}</p>
+        <button class="modal-save ${favoriteClass}" onclick="toggleFavorite(${JSON.stringify(detailFood.id)})" type="button">${favoriteLabel}</button></div>`;
+};
+
+const showFoodDetailsById = (foodId) => {
+    let food = allFoods.find((item) => String(item.id) === String(foodId));
     if (!food) return;
     selectedFood = food;
     modalReturnFocus = document.activeElement;
@@ -317,69 +367,34 @@ async function showFoodDetailsById(foodId) {
     modal.style.display = "flex";
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
-    document.querySelector(".modal-close").focus();
-    let detailFood = food;
-    try {
-        let response = await fetch(apiUrl + "/" + foodId);
-        if (!response.ok) throw new Error("Dish details returned " + response.status);
-        let result = await response.json();
-        detailFood = result.data || result.food || result;
-        if (!detailFood || !detailFood.id) detailFood = food;
-    } catch (error) {
-        console.error("Loading dish details failed:", error);
-    }
-    selectedFood = detailFood;
-    let ingredients = detailFood.ingredients;
-    let ingredientHtml = "";
-    if (Array.isArray(ingredients)) {
-        for (let i = 0; i < ingredients.length; i++) ingredientHtml += "<span>" + ingredients[i] + "</span>";
-    }
-    if (!ingredientHtml) ingredientHtml = "<span>Ingredients not listed</span>";
-    let price = detailFood.price ? "₦" + Number(detailFood.price) : "Not listed";
-    let vegetarian = detailFood.isVegetarian === true ? "Vegetarian" : "Not vegetarian";
-    let spicy = detailFood.isSpicy === true ? "Spicy" : "Not spicy";
-    document.getElementById("modalContent").innerHTML = '<img class="modal-image" src="' + getFoodImage(detailFood) + '" alt="' + detailFood.name + '">' +
-        '<div class="modal-body"><p class="eyebrow">' + (detailFood.region || "NIGERIA") + " · " + (detailFood.category || "DISH") + '</p><h2 id="modalFoodName">' + detailFood.name + '</h2>' +
-        '<p>' + (detailFood.description || "A Nigerian dish worth discovering.") + '</p><div class="modal-facts"><span>◷ ' + (detailFood.preparationTime || "Time not listed") + '</span><span>◉ ' + (detailFood.difficulty || "Difficulty not listed") + '</span><span>♨ ' + (detailFood.calories || "—") + ' kcal</span><span>' + price + '</span><span>' + vegetarian + '</span><span>' + spicy + '</span></div>' +
-        '<h3>What goes into it?</h3><div class="ingredient-list">' + ingredientHtml + '</div><p>Serving size: ' + (detailFood.servingSize || "Not listed") + '</p>' +
-        '<button class="modal-save ' + (isFavorite(detailFood.id) ? "saved" : "") + '" onclick="toggleFavorite(' + JSON.stringify(detailFood.id) + ')" type="button">' + (isFavorite(detailFood.id) ? "♥ Saved to favourites" : "♡ Save this dish") + '</button></div>';
-}
+    fetch(apiUrl + "/" + foodId)
+        .then((response) => {
+            if (!response.ok) throw new Error("Dish details returned " + response.status);
+            return response.json();
+        })
+        .then((result) => {
+            let detailFood = result.data || result.food || result;
+            if (!detailFood || !detailFood.id) detailFood = food;
+            renderFoodDetails(detailFood);
+        }, (error) => {
+            console.error("Loading dish details failed:", error);
+            renderFoodDetails(food);
+        });
+};
 
-function closeFoodModal() {
+const closeFoodModal = () => {
     let modal = document.getElementById("foodModal");
     modal.style.display = "none";
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
     selectedFood = null;
     if (modalReturnFocus && modalReturnFocus.focus) modalReturnFocus.focus();
-}
+};
 
-function closeModalWithEscape(event) {
+const closeModalWithEscape = (event) => {
     let modal = document.getElementById("foodModal");
-    if (event.key === "Escape" && modal.style.display !== "none") {
-        closeFoodModal();
-        return;
-    }
-    if (event.key === "Tab" && modal.style.display !== "none") {
-        let focusable = modal.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
-        if (focusable.length === 0) return;
-        let first = focusable[0];
-        let last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
-        }
-    }
-}
+    if (event.key === "Escape" && modal.style.display !== "none") closeFoodModal();
+};
 
-try {
-    getFavorites();
-    getFoods();
-} catch (error) {
-    console.error("ChopLife could not initialize:", error);
-    showErrorMessage("The app could not start. Reload the page and try again.");
-    hideLoading();
-}
+getFavorites();
+getFoods();
