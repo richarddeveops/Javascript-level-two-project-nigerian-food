@@ -12,9 +12,12 @@ let activeRequest = 0;
 const getFavorites = () => {
     let savedFavorites = localStorage.getItem("choplifeFavorites");
     favoriteFoods = [];
-    if (savedFavorites) favoriteFoods = JSON.parse(savedFavorites);
-    if (Array.isArray(favoriteFoods) === false) favoriteFoods = [];
-    updateFavoriteCount();
+    if (savedFavorites){
+        favoriteFoods = JSON.parse(savedFavorites);
+    }else if (savedFavorites === null) {
+        favoriteFoods = [];
+        updateFavoriteCount();
+    }
 };
 
 const saveFavorites = () => {
